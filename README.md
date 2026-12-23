@@ -1,40 +1,38 @@
-# Future Progress Bar maintainer handbook
+# Future Progress Bar
 
-Future Progress Bar tracks 48 active measurements under FPB-MS 1.0. `src/lib/measurement-catalog.ts`, the observation/evidence/level/history modules, and their composition in `progress-table-data.ts` are the canonical source. Pages, APIs, score, ledger, manifest, changelog, and audits derive from it.
+A live, real-time progress tracker measuring humanity's technological trajectory from **January 1, 2000 (`0%`)** toward **20 civilizational milestones (`100%`)**.
 
-## Default two-pass update workflow
+## How It Works
 
-1. **Research:** download `/api/update-manifest`, give ChatGPT the generic prompt on `/update-guide`, and request `FPB-update-proposal-1.0`. Research each cadence independently; never infer ZERO from silence.
-2. **Implementation:** review the proposal, then ask Codex to apply only approved observation/evidence changes, append observation history, advance snapshot metadata, validate, test, and report score impact. Do not blindly import arbitrary JSON.
+- **Individual Goal Progress:** Each milestone stores a UTC ISO-8601 predicted achievement timestamp down to the minute (`YYYY-MM-DDTHH:MM:00Z`) and updates in real time:
+  ```text
+  progress = clamp((now - 2000-01-01T00:00:00Z) / (predicted_target_timestamp - 2000-01-01T00:00:00Z), 0, 1)
+  ```
+- **Overarching Future Progress Bar:** Simple arithmetic average of all 20 tracked goals' live percentages. Once a goal meets its strict binary resolution criterion and is marked achieved, it locks permanently at `100%`.
+- **Tech Existence & Availability Only:** Every resolution criterion measures whether the technology or clinical/commercial capability exists and is available—never societal adoption rates or policy compliance.
+- **On-Demand Depth:** Clicking any milestone on the main list opens a detail modal with its exact 100% resolution criterion, predicted UTC target timestamp, recent delta, current rationale, trajectory/history chart, and cited update log.
 
-## Updating values
+## Project Structure
 
-Obtain the manifest; research the canonical question; prepare and human-review a proposal; edit the canonical observation and evidence modules; append observation history; advance `dataset-snapshot.ts`; run `npm run data:validate`, `npm test`, `npm run lint`, and `npm run build`; inspect `/audit`; deploy.
+- `src/data/goals.json` — Canonical version-controlled dataset read directly by the frontend
+- `src/data/goals.schema.json` — Formal JSON Schema (Draft 2020-12) for `goals.json`
+- `src/lib/progress.ts` — Core live progress math, deterministic UTC formatters, and dataset validator
+- `src/components/` — `FutureProgressApp.tsx`, `GoalDetailModal.tsx`, and `GoalHistoryChart.tsx`
+- `scripts/validate-goals.ts` — CLI schema and mathematical invariant validator (`npm run validate:goals`)
+- `scripts/apply-goal-update.ts` — Deterministic CLI update helper for automated daily runs (`npm run update:goal`)
+- `DAILY_UPDATE_GUIDE.md` — Forecasting rubric and daily automated runbook for Antigravity
 
-## Semantic maintenance
+## Development & Verification Commands
 
-- **Add a measurement:** add a stable ID/spec, observation, seven levels, evidence, history, domain membership, and tests. Active count changes require an intentional policy/test change.
-- **Change a definition:** increment semantic `definitionVersion`, set `effectiveFrom`, append definition history, name changed fields, and flag comparability/series breaks. Never disguise this as an observation update.
-- **Change a ladder:** preserve one variable, document every threshold rationale and score effect, and version the definition.
-- **ZERO:** store numeric `0`, status `zero`, and a cutoff-specific `zeroBasis` grounded in logical, authoritative-exhaustive, or documented exhaustive evidence.
-- **UNKNOWN / NO VERIFIED RESULT:** store no numeric value. UNKNOWN means no defensible answer; NO VERIFIED RESULT means candidates exist but fail verification.
-- **ESTIMATE:** store method and structured uncertainty range where available. **LOWER BOUND:** prefix display with `≥`/“at least,” explain non-exhaustiveness, and link enumerated cases when available.
-- **Evidence/entities:** create stable evidence IDs, exact supported claims, access dates and publication dates when known; entity and near-miss evidence IDs must resolve.
-- **Retire/replace:** remove from active domain composition, add the archival record and replacement link/reason, and preserve history.
-- **North Star:** update definition, cutoff, methodology, limitations, series provenance and point sources; it remains non-scoring.
-- **AI forecast:** record model/version, captured date, protocol/prompt version, level/year, and source. Mark older incomplete records `legacy-incomplete`; forecasts never count as observations.
+```bash
+npm install
+npm run dev            # Start local Next.js dev server
+npm run validate:goals # Validate src/data/goals.json schema and math invariants
+npm test               # Run unit tests (progress math, formatting, dataset integrity)
+npm run lint           # Run ESLint
+npm run build          # Verify production Next.js build
+```
 
-## Commands
+## Automated Daily Updates
 
-`npm run data:summary` prints the snapshot, all IDs/questions/answers, freshness, evidence coverage, and score. `npm run data:audit` emits structured quality signals. `npm run data:validate` enforces FPB-MS invariants. `npm test`, `npm run lint`, and `npm run build` are release gates.
-
-## Maintainer checklist
-
-- [ ] Observation and definition changes separated
-- [ ] Status/value/evidence/entity relationships valid
-- [ ] History appended and snapshot advanced
-- [ ] Score effect reviewed
-- [ ] Validation, tests, lint, build passed
-- [ ] Public specification, API, source ledger, changelog, and audit inspected
-
-See `docs/fpb-ms-phase-3-maintenance.md` for route and proposal details.
+See [`DAILY_UPDATE_GUIDE.md`](./DAILY_UPDATE_GUIDE.md) for the forecasting calibration rubric, sign conventions, CLI commands, and verification gates used by automated daily Antigravity updates.

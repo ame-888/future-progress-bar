@@ -1,13 +1,15 @@
 {
-  "name": "tmp-app",
-  "version": "0.1.0",
+  "name": "future-progress-bar",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --experimental-strip-types --test src/lib/scoring.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/progress.test.ts",
+    "validate:goals": "node --experimental-strip-types scripts/validate-goals.ts",
+    "update:goal": "node --experimental-strip-types scripts/apply-goal-update.ts"
   },
   "dependencies": {
     "next": "^16.2.1",

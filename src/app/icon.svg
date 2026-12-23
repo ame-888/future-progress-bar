@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#060A11"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <rect x="10" y="25" width="44" height="14" rx="7" fill="#0B1320" stroke="rgba(255,255,255,0.14)" stroke-width="1.2"/>
+  <defs>
+    <linearGradient id="fpb-glow" x1="11" y1="32" x2="39" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0369A1"/>
+      <stop offset="70%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <rect x="11" y="26" width="28" height="12" rx="6" fill="url(#fpb-glow)"/>
+  <rect x="37" y="26" width="2.5" height="12" rx="1.25" fill="#FFFFFF"/>
+</svg>

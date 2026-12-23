@@ -1,16 +1,69 @@
-export type HorsemanId = "death" | "pestilence" | "famine" | "war";
-export type ScoreStatus = "known" | "unknown" | "placeholder" | "not_applicable";
+export type GoalDomain =
+  | "Longevity"
+  | "Medicine"
+  | "Biotech"
+  | "Neurotech"
+  | "Robotics"
+  | "Autonomy"
+  | "Energy"
+  | "Materials"
+  | "Computing"
+  | "Nanotech"
+  | "Food"
+  | "Space";
 
-export interface ScoreValue { score: number | null; status: ScoreStatus }
-export interface Source { id: string; title: string; organization: string; url?: string; publicationDate?: string; dataYear?: number; accessedAt?: string; notes?: string; status: "placeholder" | "verified" }
-export interface FormulaVariable { id: string; label: string; rawValue: number | null; normalizedValue: number | null; weight: number | null; contribution: number | null; sourceId?: string; status: ScoreStatus }
-export interface HistoricalScore extends ScoreValue { year: number; methodologyVersion: string }
-export interface Milestone { id: string; phase: string; title: string; status: "placeholder" | "verified" }
-export interface Aspect {
-  id: string; horseman: HorsemanId; name: string; subtitle: string; description: string;
-  score: number | null; scoreStatus: ScoreStatus; methodologyVersion: string;
-  formula: { expression: string | null; explanation: string; variables: FormulaVariable[]; status: "placeholder" | "verified" };
-  sources: Source[]; historicalScores: HistoricalScore[]; milestones: Milestone[]; technologies: string[]; lastUpdated: string | null;
+export type GoalStatus = "in_progress" | "achieved";
+
+export interface GoalSource {
+  title: string;
+  url?: string;
+  date?: string;
 }
-export interface Horseman { id: HorsemanId; name: string; sigil: string; title: string; description: string; accent: string; aspects: Aspect[] }
 
+export interface GoalHistoryEntry {
+  recordedAt: string;
+  predictedTimestamp: string;
+  progressPercent: number;
+  deltaMinutes: number;
+  summary: string;
+  sources?: GoalSource[];
+}
+
+export interface Goal {
+  id: string;
+  title: string;
+  domain: GoalDomain;
+  status: GoalStatus;
+  achievedAt: string | null;
+  predictedTimestamp: string;
+  lastDeltaMinutes: number;
+  resolutionCriterion: string;
+  currentRationale: string;
+  history: GoalHistoryEntry[];
+}
+
+export interface GoalsDataset {
+  schemaVersion: "1.0.0";
+  baselineTimestamp: "2000-01-01T00:00:00Z";
+  lastUpdated: string;
+  dailyUpdateCount: number;
+  goals: Goal[];
+}
+
+export interface ValidationResult {
+  valid: boolean;
+  errors: string[];
+  warnings: string[];
+}
+
+export interface FormattedPercent {
+  major: string;
+  minor: string;
+  full: string;
+}
+
+export interface FormattedDelta {
+  label: string;
+  shortLabel: string;
+  direction: "closer" | "delayed" | "neutral";
+}

@@ -1,0 +1,596 @@
+{
+  "schemaVersion": "1.0.0",
+  "baselineTimestamp": "2000-01-01T00:00:00Z",
+  "lastUpdated": "2026-12-23T19:00:00Z",
+  "dailyUpdateCount": 1,
+  "goals": [
+    {
+      "id": "fault-tolerant-quantum-computer",
+      "title": "Fault-Tolerant Universal Quantum Computer",
+      "domain": "Computing",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2036-09-18T14:30:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "A commercially accessible (cloud or on-premise) universal gate-model quantum computer operates at least 1,000 error-corrected logical qubits with logical two-qubit gate error rates at or below 1e-6, demonstrated executing arbitrary deep non-Clifford quantum circuits (at least 10^8 logical gate operations) without algorithmic post-selection.",
+      "currentRationale": "Quantum error correction crossed major scaling milestones in 2026: Quantinuum demonstrated a 10x error-correction distance-scaling record in October 2026, Infleqtion entangled 30 logical qubits in September 2026, and IBM published a peer-reviewed roadmap targeting 200 logical qubits by 2029 and 2,000 shortly thereafter. Translating early tens-of-logical-qubits systems into commercially accessible machines with >=1,000 logical qubits, universal magic-state distillation, and <=1e-6 logical error rates realistically places completion in late 2036.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2036-09-18T14:30:00Z",
+          "progressPercent": 73.4776,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline calibrated to 2026 error-correction progress (Quantinuum 10x scaling record, Infleqtion 30 logical qubits, IBM 200-to-2,000 logical qubit architecture roadmap) tempered by real-time decoding and magic-state factory overhead.",
+          "sources": [
+            {
+              "title": "Quantinuum Breaks Error-Correction World Record by 10x",
+              "url": "https://www.quantinuum.com/press-releases/quantinuum-breaks-error-correction-world-record-by-10x-validating-its-leading-path-to-fault-tolerant-quantum-computing-by-2029",
+              "date": "2026-10-19"
+            },
+            {
+              "title": "Infleqtion Achieves 30 Entangled Logical Qubits on Sqale",
+              "url": "https://infleqtion.com/newsroom/announcements/infleqtion-achieves-30-entangled-logical-qubits-on-its-sqale-quantum-computer/",
+              "date": "2026-09-24"
+            },
+            {
+              "title": "IBM Research: Toward Large-Scale Fault-Tolerant Quantum Computing",
+              "url": "https://research.ibm.com/publications/quantum-computing-toward-large-scale-920-am-fault-tolerant-quantum-computing",
+              "date": "2026-02-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mass-market-humanoid-robots",
+      "title": "Mass-Market General-Purpose Humanoid Robots",
+      "domain": "Robotics",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2037-04-12T15:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "At least one commercially sold bipedal humanoid robot priced at or below the inflation-adjusted average new passenger car ($50,000 USD in 2026 dollars) autonomously completes at least 90% of a standardized multi-domain benchmark of unstructured household chores and light industrial manipulation tasks in novel environments with zero human teleoperation.",
+      "currentRationale": "Hardware unit prices dropped dramatically by late 2026—with Unitree G1 listed at $13,500, 1X NEO targeting $20,000, Tesla initiating Optimus pilot production at Fremont in October 2026, and Figure 03 deploying in factory settings. However, reliable zero-teleoperation dexterity, long-horizon failure recovery, and safe household generalization across >=90% of unstructured tasks remain a decade-scale embodied AI and tactile-hardware challenge.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2037-04-12T15:00:00Z",
+          "progressPercent": 72.3659,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline reflecting rapid 2026 hardware cost compression ($5k-$20k list prices emerging) balanced against the remaining gap in fully autonomous, zero-teleoperation unstructured manipulation.",
+          "sources": [
+            {
+              "title": "Humanoid Robot Price 2026: Every Listed Price",
+              "url": "https://themimic.io/articles/humanoid-robot-price-2026",
+              "date": "2026-11-17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cost-parity-cultivated-whole-cut-meat",
+      "title": "Cost-Parity Cultivated Whole-Cut Meat",
+      "domain": "Food",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2038-11-09T10:30:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "Regulatory-approved, commercially retailed slaughter-free cultivated whole-cut meats across all three major categories—beef steak, pork chop/loin, and chicken breast—match conventional retail counterparts in blinded taste/texture panels, nutritional parity, and unsubsidized retail price (within +/-10% of conventional national average retail price per kilogram).",
+      "currentRationale": "Selective regulatory approvals exist in the US, Singapore, and Israel, and mid-2026 industry analyses show growth-media costs trending down toward sub-EUR 10/kg for cell biomass. Still, engineering vascularized whole-muscle cuts across beef, pork, and poultry to match commodity conventional retail prices (EUR 1.50-7.60/kg in the EU) without hybrid plant fillers requires an order-of-magnitude leap in food-grade bioreactor scale and edible scaffolding.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2038-11-09T10:30:00Z",
+          "progressPercent": 69.4299,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline reflecting steady 2026 media-cost improvements and early regulatory frameworks, while accounting for the steep capital and bioprocess gap to unsubsidized whole-cut parity across beef, pork, and chicken.",
+          "sources": [
+            {
+              "title": "Cultivated meat: close to price parity? (Food Navigator / Arthur D. Little)",
+              "url": "https://www.foodnavigator.com/Article/2026/07/20/cultivated-meat-close-to-price-parity/",
+              "date": "2026-07-20"
+            },
+            {
+              "title": "Where countries stand on cultivated meat regulation in 2026",
+              "url": "https://www.foodnavigator.com/Article/2026/02/18/cultivated-meat-regulation-where-countries-stand-in-2026/",
+              "date": "2026-02-18"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "true-level-5-autonomous-vehicles",
+      "title": "True Level 5 Autonomous Vehicles",
+      "domain": "Autonomy",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2039-10-29T13:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "A commercially available passenger vehicle is formally certified to SAE J3016 Level 5 autonomy—built with zero steering wheel, pedals, or human driver controls—and operates autonomously on any mapped or unmapped public road drivable by a licensed human across all weather conditions (including snow, dense fog, and rural gravel) with zero geographic geofencing.",
+      "currentRationale": "SAE Level 4 robotaxis scaled rapidly in 2026, with Waymo reaching 15 cities and nearly one million paid weekly rides while reporting 84% fewer injury crashes than human drivers, alongside ongoing expansion of Tesla's autonomous fleet. Yet the long tail separating geofenced Level 4 from universal, unmapped, all-weather, zero-control SAE Level 5 certification—covering snowstorms, unmarked rural roads, and extreme edge cases—remains a major technical and validation hurdle.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2039-10-29T13:00:00Z",
+          "progressPercent": 67.7398,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline anchored to Waymo's 15-city ~925k weekly rides scale-up in late 2026 contrasted with the remaining technical and certification gap from geofenced Level 4 to unrestricted all-weather Level 5.",
+          "sources": [
+            {
+              "title": "Waymo ends 2026 in 15 cities and with nearly a million rides per week",
+              "url": "https://seekingalpha.com/news/4685877-waymo-ends-2026-in-15-cities-and-with-nearly-a-million-rides-per-week",
+              "date": "2026-12-22"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commercial-grid-scale-nuclear-fusion",
+      "title": "Commercial Grid-Scale Nuclear Fusion",
+      "domain": "Energy",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2041-08-15T11:30:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "At least one commercial fusion power station operates continuously (>=70% capacity factor over a verified 90-day period), exporting at least 100 MW of net electrical power (after all heating, magnetic, cryogenic, and plant loads) to a public grid at an unsubsidized levelized cost of electricity (LCOE) within +/-15% of regional dispatchable baseload power.",
+      "currentRationale": "High-temperature superconducting magnets propelled private fusion forward in 2026: Commonwealth Fusion Systems progressed deep into SPARC assembly ahead of targeted 2027 Q>1 plasma milestones and published five peer-reviewed papers validating physics for its planned 400 MW ARC plant. Even if first-of-a-kind grid demonstrations arrive in the early-to-mid 2030s, solving tritium self-sufficiency, neutron-resilient first walls, high capacity factor, and unsubsidized baseload cost parity points to early 2040s completion.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2041-08-15T11:30:00Z",
+          "progressPercent": 64.817,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline grounded in CFS SPARC late-2026 assembly progress and peer-reviewed ARC 400 MW physics studies, discounted for first-wall materials engineering, tritium breeding, and baseload LCOE competitiveness.",
+          "sources": [
+            {
+              "title": "CFS Publishes Five Peer-Reviewed Papers Validating ARC Fusion Power Plant Physics",
+              "url": "https://www.prnewswire.com/news-releases/commonwealth-fusion-systems-builds-on-learnings-from-sparc-to-publish-five-peer-reviewed-papers-validating-the-physics-of-the-arc-fusion-power-plant-302790590.html",
+              "date": "2026-06-04"
+            },
+            {
+              "title": "Commonwealth Fusion Systems: SPARC Q>1 Fusion Readiness Updates",
+              "url": "https://blog.cfs.energy/category/fusion/",
+              "date": "2026-11-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comprehensive-genetic-disease-editing",
+      "title": "Comprehensive Genetic Disease Editing",
+      "domain": "Biotech",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2043-05-11T10:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "Regulatory-approved, clinically available in vivo gene-editing therapeutic platforms (combining base editing, prime editing, and programmable large-cargo gene insertion across major somatic tissues including liver, CNS, muscle, and hematopoiesis) are validated to safely correct at least 90% of cataloged pathogenic human monogenic disorders via standardized programmable guide reconfiguration.",
+      "currentRationale": "In vivo gene editing reached pivotal liver trials in 2026 and the first intravenous in vivo prime-editing clinical trial (PM577a for Wilson disease) opened recruitment in December 2026. Yet 2026 clinical reviews also underscored safety hurdles—including chromosomal rearrangement risks and delivery bottlenecks outside the liver—meaning systemic, extrahepatic tissue delivery (especially across the blood-brain barrier and skeletal muscle) plus modular platform approvals will likely require another 16+ years.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2043-05-11T10:00:00Z",
+          "progressPercent": 62.2224,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline incorporating late-2026 pivotal in vivo editing trials and first-in-human in vivo prime editing, tempered by non-hepatic delivery and genomic-integrity safety requirements for >=90% monogenic coverage.",
+          "sources": [
+            {
+              "title": "CRISPR Medicine News: 2026 in Review (In Vivo & Prime Editing)",
+              "url": "https://crisprmedicinenews.com/news/cmn-special-2026-in-review-part-1-of-2/",
+              "date": "2026-12-18"
+            },
+            {
+              "title": "CRISPR and Prime Editing: Clinical Progress and Risks (Dec 2026)",
+              "url": "https://www.news-medical.net/life-sciences/CRISPR-and-Prime-Editing-How-Genome-Editing-Is-Transforming-Gene-Therapy.aspx",
+              "date": "2026-12-01"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "on-demand-bioengineered-organs",
+      "title": "On-Demand Bioengineered Organs",
+      "domain": "Biotech",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2047-08-22T14:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "Regulatory-approved, commercially available lab-grown or 3D-bioprinted transplantable whole organs covering all four major solid organs—heart, kidney, liver, and lungs—engineered from a patient's own cells (or validated hypoimmune universal human cells) achieve >=1-year functional graft survival in humans without requiring lifelong systemic immunosuppression.",
+      "currentRationale": "Manufactured organ pipelines gained real clinical momentum in 2026: United Therapeutics launched its EXTEND xenokidney trial in November 2026, gained FDA clearance for the first xenoheart registration trial in May 2026, completed Phase 1 for an external bioengineered liver assist device, and targets 2027 human trials for 3D-bioprinted cellularized lungs. Still, transitioning from immunosuppressed xenotransplants and early lung scaffolds to fully vascularized, immunosuppression-free autologous hearts, kidneys, livers, and lungs commercially on demand remains a two-decade engineering climb.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2047-08-22T14:00:00Z",
+          "progressPercent": 56.6291,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline reflecting 2026 xenotransplant clinical trial expansion and upcoming 3D-bioprinted lung trials, balanced against the high bar of immunosuppression-free autologous manufacturing across all four major organs.",
+          "sources": [
+            {
+              "title": "United Therapeutics Announces First Transplant in EXTEND Clinical Trial",
+              "url": "https://ir.unither.com/press-releases/2026/11-20-2026-120027408",
+              "date": "2026-11-20"
+            },
+            {
+              "title": "United Therapeutics FDA Clearance for First-Ever Xenoheart Clinical Trial",
+              "url": "https://ir.unither.com/press-releases/2026/05-15-2026-230017490",
+              "date": "2026-05-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "permanent-lunar-base",
+      "title": "Permanent Lunar Base",
+      "domain": "Space",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2048-11-20T16:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "A continuously inhabited lunar surface settlement sustains at least 100 simultaneous human residents for at least 365 consecutive Earth days while producing at least 80% by mass of its operational water, breathable oxygen, and newly added radiation-shielding or structural habitat materials locally via lunar in-situ resource utilization (ISRU).",
+      "currentRationale": "Artemis II returned astronauts safely from lunar orbit in 2026 and NASA awarded lunar terrain vehicle contracts in May 2026, while Artemis III was re-scoped as a 2027 LEO docking test ahead of 2028+ crewed lunar landings. Moving from early 4-person sortie camps to a continuously crewed 100-person base with industrial-scale polar ice extraction, lunar oxygen production, nuclear surface power, and >=80% local regolith construction realistically takes roughly two decades of cislunar buildout.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2048-11-20T16:00:00Z",
+          "progressPercent": 55.1827,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline anchored to the 2026 Artemis II circumlunar flight and 2028+ landing architecture, factoring in multi-decade logistics to scale from initial outposts to a 100-person >=80% ISRU permanent settlement.",
+          "sources": [
+            {
+              "title": "NASA's Golden Age: Historic 2026, From Moon to Mars",
+              "url": "https://www.nasa.gov/news-release/nasas-golden-age-historic-2026-from-moon-to-mars/",
+              "date": "2026-12-22"
+            },
+            {
+              "title": "NASA Moon Base Phases and Lunar Terrain Vehicle Selections",
+              "url": "https://www.nasa.gov/moonbase-phases/",
+              "date": "2026-05-26"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comprehensive-cancer-cure-availability",
+      "title": "Comprehensive Cancer Cure Availability",
+      "domain": "Medicine",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2049-04-18T12:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "Regulatory-approved, clinically available therapeutic regimens achieve at least 95% 5-year disease-free remission across all 15 highest-mortality adult solid and hematologic cancer types—explicitly including metastatic (Stage IV) presentations—as verified in multi-center clinical cohorts.",
+      "currentRationale": "Overall 5-year cancer survival climbed to 70% in 2026 thanks to checkpoint inhibitors, ADCs, and personalized neoantigen vaccines (with ASCO 2026 confirming 49% sustained 5-year melanoma recurrence reduction). However, achieving >=95% 5-year disease-free remission in metastatic Stage IV solid tumors—especially pancreatic adenocarcinoma, glioblastoma, and refractory lung cancer—demands conquering tumor heterogeneity, immune-desert microenvironments, and adaptive drug resistance, plus a mandatory 5-year clinical verification tail.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2049-04-18T12:00:00Z",
+          "progressPercent": 54.7266,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline calibrated to 70% overall 5-year survival and durable mRNA vaccine data in 2026, accounting for the biological difficulty of metastatic solid tumors and the 5-year remission verification window.",
+          "sources": [
+            {
+              "title": "Cancer Statistics 2026: Five-Year Survival Rate Reaches 70%",
+              "url": "https://www.cancerresearch.org/blog/cancer-statistics-2026",
+              "date": "2026-02-20"
+            },
+            {
+              "title": "ASCO 2026: Personalized Cancer Vaccine Sustains 49% Melanoma Reduction at 5 Years",
+              "url": "https://ecancer.org/en/news/28383-asco-2026-cancer-vaccine-sustains-49-percent-melanoma-reduction-after-5-years",
+              "date": "2026-06-02"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "curative-neurodegenerative-therapy",
+      "title": "Curative Neurodegenerative Therapy",
+      "domain": "Medicine",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2051-11-06T15:30:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "Regulatory-approved, clinically available therapies halt disease progression (<=5% annual decline versus healthy age-matched controls) and produce statistically significant, durable functional reversal on validated clinical scales (CDR-SB, MDS-UPDRS, and ALSFRS-R) across all three of Alzheimer's disease, Parkinson's disease, and sporadic ALS.",
+      "currentRationale": "Approved anti-amyloid antibodies such as lecanemab modestly slow early Alzheimer's progression, and 2026 brought active Phase I/II trials targeting neuroinflammation, mitochondrial protection (e.g., NRG5051), and dopaminergic cell replacement across Parkinson's and ALS. Yet halting degeneration and actually reversing lost cognitive and motor function across all three distinct CNS pathologies—especially sporadic ALS—requires combining upstream proteinopathy clearance with safe neural circuit regeneration.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2051-11-06T15:30:00Z",
+          "progressPercent": 52.0328,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline reflecting modest Alzheimer's slowing drugs and early disease-modifying Parkinson's/ALS pipelines in 2026, while pricing in the much harder requirement of functional clinical reversal across all three diseases.",
+          "sources": [
+            {
+              "title": "New Clinical and Real-World Evidence on Lecanemab at AAIC 2026",
+              "url": "https://www.bioarctic.com/media/press-releases/2026/new-clinical-and-real-world-evidence-on-lecanemab-to-be-presented-at-aaic-conference-2026/",
+              "date": "2026-06-30"
+            },
+            {
+              "title": "NRG Therapeutics Doses First Participants in Phase I Trial for ALS and Parkinson's",
+              "url": "https://www.clinicaltrialsarena.com/news/nrg-doses-first-participants/",
+              "date": "2026-01-09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "artificial-gravity-orbital-habitat",
+      "title": "Artificial-Gravity Orbital Habitat",
+      "domain": "Space",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2054-05-17T08:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "An operational rotating space station in Earth orbit provides sustained >=0.3g centrifugal artificial gravity across its primary habitation volume and continuously houses at least 100 simultaneous human residents for at least 180 consecutive days using regenerative closed-loop life support.",
+      "currentRationale": "Commercial station development advanced in 2026 as Vast completed its Haven Demo flight in February 2026 and assembled Haven-1 (a 4-person microgravity MVP) for a Q1 2027 launch. Scaling from single-module zero-g outposts to a large-radius rotating ring or tether architecture supporting >=100 simultaneous residents at >=0.3g requires mature super-heavy reusable launch cadence, in-orbit structural assembly, dynamic balancing, and a viable orbital economy.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2054-05-17T08:00:00Z",
+          "progressPercent": 49.6154,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline anchored to Vast's 2026 Haven Demo completion and pre-launch Haven-1 progress, extrapolated across the structural, rotational-dynamics, and economic scale required for a 100-person >=0.3g station.",
+          "sources": [
+            {
+              "title": "Vast Haven Demo Mission Complete: Validating Path to Haven-1",
+              "url": "https://www.vastspace.com/updates/haven-demo-mission-complete-successful-deorbit-validates-path-to-haven-1",
+              "date": "2026-02-04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commercial-asteroid-mining",
+      "title": "Commercial Asteroid Mining",
+      "domain": "Space",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2056-09-28T21:30:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "A commercial mission autonomously prospects, excavates, refines, and delivers at least 100 metric tons of usable material (water/propellant to an orbital depot or refined metals to orbit or Earth) from a near-Earth asteroid under a verified commercial supply delivery.",
+      "currentRationale": "Government missions (OSIRIS-REx, Hayabusa2) proved gram-to-hundred-gram asteroid sample return, and private ventures like AstroForge continued deep-space prospecting efforts through 2026. Bridging the ~6-order-of-magnitude gap from sample return to autonomous 100-metric-ton microgravity excavation, zero-g beneficiation/refining, and economically justified delivery requires cheap deep-space heavy lift and an active in-space propellant/materials market.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2056-09-28T21:30:00Z",
+          "progressPercent": 47.5434,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline reflecting early commercial deep-space prospecting in 2026 contrasted with the massive engineering gap to autonomous 100-metric-ton microgravity mining, refining, and delivery.",
+          "sources": [
+            {
+              "title": "AstroForge: The Next Frontier of Deep Space Resource Extraction",
+              "url": "https://www.astroforge.com/updates-collection/the-next-frontier-of-deep-space",
+              "date": "2026-06-15"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "permanent-martian-base",
+      "title": "Permanent Martian Base",
+      "domain": "Space",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2061-04-03T19:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "A continuously inhabited Martian surface settlement sustains at least 100 simultaneous human residents for at least one full Martian year (687 consecutive Earth days), locally producing at least 80% of its water, breathable oxygen, and return-vehicle propellant plus at least 50% of resident caloric food intake on Mars.",
+      "currentRationale": "Super-heavy reusable vehicles and NASA's Moon-to-Mars program advanced during 2026, yet no cargo or crewed Starship has landed on Mars and no multi-ton Martian Sabatier propellant plant or bioregenerative food system has operated off-Earth. Because Earth-Mars launch windows open only every 26 months and establishing a self-sustaining 100-person industrial base requires many sequential infrastructure waves, 2061 represents a grounded central estimate.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2061-04-03T19:00:00Z",
+          "progressPercent": 44.0417,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline grounded in 2026 Artemis/Starship cadence and 26-month synodic window constraints for scaling from initial Mars cargo landings to a 100-person, 687-day ISRU settlement.",
+          "sources": [
+            {
+              "title": "NASA Moon to Mars Architecture Overview (Nov 2026)",
+              "url": "https://www.nasa.gov/humans-in-space/artemis/",
+              "date": "2026-11-19"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "longevity-escape-velocity",
+      "title": "Longevity Escape Velocity (LEV)",
+      "domain": "Longevity",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2062-09-14T16:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "Regulatory-approved, clinically available human therapeutic regimens demonstrably add more than 1.0 year of remaining healthy life expectancy (HALE) per elapsed calendar year for treated adults aged 60+, as validated in peer-reviewed longitudinal human cohorts and independently audited actuarial/biological-aging mortality models.",
+      "currentRationale": "Partial epigenetic reprogramming entered first-in-human trials in Q1 2026 (Life Biosciences' ER-100 for optic neuropathies), marking a genuine milestone in translational geroscience. Nonetheless, the LEV Foundation's RMR-1 combination mouse study achieved only a ~4-month median extension, senolytics suffered major clinical setbacks, and safely rejuvenating all human organ systems—then proving >1 year/year actuarial HALE gain in humans—remains a multi-decade endeavor.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2062-09-14T16:00:00Z",
+          "progressPercent": 43.0246,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline accounting for Q1 2026 entry of partial epigenetic reprogramming into localized human eye trials, tempered by modest whole-organism mouse lifespan results and the multi-decade clinical proof required for human LEV.",
+          "sources": [
+            {
+              "title": "First Human Trial of Epigenetic Reprogramming Therapy Cleared by FDA (WGS 2026)",
+              "url": "https://www.worldgovernmentssummit.org/media-hub/news/detail/ageing-could-soon-be-reversible-says-harvard-scientist-at-wgs-2026",
+              "date": "2026-02-04"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "room-temperature-ambient-superconductors",
+      "title": "Room-Temperature Ambient Superconductors",
+      "domain": "Materials",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2066-01-24T17:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "An independently replicated material (verified by at least three unrelated laboratories) exhibits zero electrical resistance (four-probe transport), full diamagnetic Meissner expulsion (SQUID magnetometry), and a specific-heat transition at >=20 C (293.15 K) and ambient pressure (1 atm), and is commercially available in multi-meter manufacturable wire or coated-conductor tape carrying >=10^4 A/cm^2.",
+      "currentRationale": "In mid-2026, condensed-matter teams broke the 30-year 133 K ambient-pressure superconductivity ceiling (with ~151 K onset reported at ordinary pressure), while AI-guided materials discovery accelerated candidate screening. Even so, bridging the remaining ~140 K to >=293 K at 1 atm—and then overcoming brittleness, chemical instability, and flux-pinning limits to draw practical commercial wire or tape—remains one of physics' toughest open problems.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2066-01-24T17:00:00Z",
+          "progressPercent": 40.8351,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline noting the 2026 ambient-pressure Tc record breakthrough above 133 K while pricing in the ~140 K gap to 20 C at 1 atm plus commercial wire/tape manufacturability.",
+          "sources": [
+            {
+              "title": "Argonne National Laboratory: Superconducting Temperature Record Set at Ordinary Pressures",
+              "url": "https://www.anl.gov/article/superconducting-temperature-record-set-at-ordinary-pressures",
+              "date": "2026-06-22"
+            },
+            {
+              "title": "PNAS: The Path to Room-Temperature Superconductivity",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2520324123",
+              "date": "2026-03-16"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "full-human-ectogenesis",
+      "title": "Full Human Ectogenesis (Artificial Wombs)",
+      "domain": "Biotech",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2068-03-19T09:30:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "A regulatory-approved extracorporeal gestation system completes uninterrupted full-term human gestation—from embryonic stage (<=14 days post-fertilization) through >=37 weeks gestational equivalent—resulting in a healthy live birth completely outside a biological body, with neonatal morbidity and early neurodevelopmental outcomes comparable to standard full-term births.",
+      "currentRationale": "As of late 2026, partial ectogenesis devices (such as Vitara Biomedical's EXTEND fluid-filled bridge for extremely premature 22-24 week infants) are still establishing FDA clinical-trial frameworks, while in vitro human embryo culture remains bounded near 14 days. Replicating early implantation, dynamic maternal-placental endocrine and immune signaling, and full 9-month fetal organogenesis ex utero—and clearing strict human bioethical/regulatory hurdles—pushes full ectogenesis into the late 2060s.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2068-03-19T09:30:00Z",
+          "progressPercent": 39.549,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline reflecting pre-clinical status of partial premature-infant artificial wombs in 2026 and the deep biological and clinical gap from 14-day embryo culture to full 37-week extracorporeal gestation.",
+          "sources": [
+            {
+              "title": "Baker Institute: Building a Framework for Artificial Womb Technology Clinical Trials",
+              "url": "https://www.bakerinstitute.org/research/building-framework-artificial-womb-technology-clinical-trials",
+              "date": "2026-07-21"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "atomically-precise-manufacturing",
+      "title": "Atomically Precise Manufacturing",
+      "domain": "Nanotech",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2072-07-04T12:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "A programmable, self-contained molecular/atomic fabrication system assembles macro-scale (>=1 cm^3), multi-material functional engineering objects (such as structural composites or active nanoelectronic assemblies) with deterministic atomic positional control (<=0.1 nm placement error) at sustained throughput of at least 1 gram per hour.",
+      "currentRationale": "Humanity has achieved sub-2nm planar lithography, atomic-layer deposition, DNA origami, and single-atom scanning-probe placement under ultra-high vacuum, yet programmable 3D multi-material mechanosynthesis operating at macro-scale (>=1 cm^3) and gram-per-hour throughput remains pre-experimental. Overcoming thermal noise, error-correcting massively parallel tool-tip arrays, and feedstock chemistry puts desktop-scale nanofactories deep into the second half of the century.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2072-07-04T12:00:00Z",
+          "progressPercent": 37.2073,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline reflecting steady progress in atomic-layer deposition and molecular self-assembly contrasted with the absence of high-throughput programmable 3D multi-material mechanosynthesis.",
+          "sources": []
+        }
+      ]
+    },
+    {
+      "id": "full-dive-virtual-reality",
+      "title": "Full-Dive Virtual Reality",
+      "domain": "Neurotech",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2076-06-27T20:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "A commercially available, regulatory-cleared bidirectional brain-computer interface simultaneously delivers high-resolution real-time synthetic sensation across all five primary modalities (vision, audition, somatosensation/proprioception, olfaction, gustation) while safely intercepting physical motor signals, achieving perceptual indistinguishability from physical reality in blinded psychophysical evaluations.",
+      "currentRationale": "Implantable BCIs crossed an important threshold in late 2026 as Neuralink gained FDA clearance for its LINK Pivotal Study (November 2026) and demonstrated robotic-arm embodiment in clinical trials alongside Synchron's endovascular progress. However, current clinical BCIs read low-bandwidth motor/speech intent from hundreds-to-thousands of channels; safely writing millions of synchronized sensory channels across all five modalities while reversibly gating brainstem/spinal motor output for healthy consumers remains a half-century frontier.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2076-06-27T20:00:00Z",
+          "progressPercent": 35.2704,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline grounded in Neuralink's Nov 2026 FDA pivotal-trial approval for motor decoding while accounting for the vast leap required for safe, commercial 5-sense neural write-in and motor interception.",
+          "sources": [
+            {
+              "title": "Neuralink Receives FDA Approval to Launch LINK Pivotal Study",
+              "url": "https://neuralink.com/updates/neuralink-receives-fda-approval-to-launch-link-pivotal-study/",
+              "date": "2026-11-25"
+            },
+            {
+              "title": "Neuralink: Robotic Arm Embodiment to Restore Physical Autonomy",
+              "url": "https://neuralink.com/updates/robotic-arm-embodiment/",
+              "date": "2026-12-08"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole-brain-emulation",
+      "title": "Whole-Brain Emulation (Mind Uploading)",
+      "domain": "Neurotech",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2091-10-08T18:00:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "A peer-reviewed, independently validated scanning and simulation platform executes a real-time (>=1x biological clock speed) digital emulation of a specific individual human brain that passes a blinded battery of episodic memory, long-horizon behavioral, linguistic, and personality equivalence tests indistinguishable from the biological original.",
+      "currentRationale": "Connectomics achieved a landmark in 2026 with the complete adult fruit-fly central nervous system wiring map (~140,000 neurons) and early simulated fly-brain locomotion models. Scaling from Drosophila to a human brain (~86 billion neurons, ~10^14-10^15 synapses, ~10^7x greater volume) also requires capturing subcellular synaptic weights, glial modulation, and molecular states at nanometer resolution—making validated human whole-brain emulation a late-21st-century milestone.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2091-10-08T18:00:00Z",
+          "progressPercent": 29.3978,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline anchoring the 2026 complete fruit-fly CNS connectome milestone against the ~7-orders-of-magnitude volume, molecular-state, and biophysical compute gap to a validated individual human brain emulation.",
+          "sources": [
+            {
+              "title": "Harvard Medical School: First Complete Connectome of Fruit Fly Brain and Spinal Cord",
+              "url": "https://hms.harvard.edu/news/researchers-publish-first-complete-connectome-fruit-fly-brain-spinal-cord",
+              "date": "2026-06-08"
+            },
+            {
+              "title": "HHMI Janelia: Scientists Complete Full Map of the Fruit Fly Central Nervous System",
+              "url": "https://www.hhmi.org/news/scientists-complete-full-map-fruit-fly-brain-connectome",
+              "date": "2026-09-03"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "interstellar-probe-arrival",
+      "title": "Interstellar Probe Arrival",
+      "domain": "Space",
+      "status": "in_progress",
+      "achievedAt": null,
+      "predictedTimestamp": "2096-02-11T04:15:00Z",
+      "lastDeltaMinutes": 0,
+      "resolutionCriterion": "A human-made spacecraft reaches another star system outside our Solar System (passing within 100 AU of a target star such as Proxima Centauri or Alpha Centauri A/B) and successfully transmits verifiable scientific telemetry (imaging or spectroscopy) back to Earth.",
+      "currentRationale": "Even the fastest human spacecraft to date would take tens of thousands of years to reach Alpha Centauri (4.37 light-years away). Directed-energy relativistic light sails (e.g., ~0.2c concepts requiring ~22 years of flight plus 4.4 years for signal return) remain early laboratory research without a funded multi-gigawatt phased laser array, radiation-hardened gram-scale sailcraft, or interstellar optical receiver—making a late-century arrival the earliest realistic horizon.",
+      "history": [
+        {
+          "recordedAt": "2026-12-23T19:00:00Z",
+          "predictedTimestamp": "2096-02-11T04:15:00Z",
+          "progressPercent": 28.0693,
+          "deltaMinutes": 0,
+          "summary": "Initial baseline constrained by the fundamental physics of relativistic transit (~20-30 year cruise + 4.37-year signal return even at 0.15-0.2c) and the lack of a funded directed-energy propulsion array as of late 2026.",
+          "sources": []
+        }
+      ]
+    }
+  ]
+}
