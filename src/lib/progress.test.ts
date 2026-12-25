@@ -11,6 +11,7 @@ import {
   formatPercentParts,
   formatTargetDateShort,
   formatTargetTimestampUtc,
+  hasGoalChangedInLatestUpdate,
   isValidIsoMinuteUtc,
   sortGoalsByProgress,
   toIsoMinuteUtc,
@@ -124,6 +125,38 @@ test("sortGoalsByProgress orders highest progress and nearest targets first", ()
   const sorted = sortGoalsByProgress(sample, now);
   assert.equal(sorted[0].id, "near");
   assert.equal(sorted[1].id, "far");
+});
+
+test("hasGoalChangedInLatestUpdate flags only non-zero shifts in the latest update window", () => {
+  const baselineOnly = {
+    history: [
+      {
+        recordedAt: "2026-12-23T19:00:00Z",
+        predictedTimestamp: "2040-01-01T00:00:00Z",
+        progressPercent: 67.44,
+        deltaMinutes: 0,
+        summary: "Initial baseline entry.",
+      },
+    ],
+  };
+  assert.equal(hasGoalChangedInLatestUpdate(baselineOnly, "2026-12-23T19:00:00Z"), false);
+
+  const shiftedInLatestBatch = {
+    history: [
+      ...baselineOnly.history,
+      {
+        recordedAt: "2026-12-24T23:58:00Z",
+        predictedTimestamp: "2039-12-31T00:00:00Z",
+        progressPercent: 67.46,
+        deltaMinutes: -1440,
+        summary: "Shifted closer by 1 day.",
+      },
+    ],
+  };
+  // Same batch, including midnight rollover
+  assert.equal(hasGoalChangedInLatestUpdate(shiftedInLatestBatch, "2026-12-25T00:02:00Z"), true);
+  // Next day's run (~24h later): reverts to unchanged (blue)
+  assert.equal(hasGoalChangedInLatestUpdate(shiftedInLatestBatch, "2026-12-26T00:02:00Z"), false);
 });
 
 test("canonical src/data/goals.json passes all validation invariants with zero errors", () => {

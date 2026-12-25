@@ -15,10 +15,11 @@ import { GoalHistoryChart } from "./GoalHistoryChart";
 interface GoalDetailModalProps {
   goal: Goal;
   nowMs: number;
+  isChanged: boolean;
   onClose: () => void;
 }
 
-export function GoalDetailModal({ goal, nowMs, onClose }: GoalDetailModalProps) {
+export function GoalDetailModal({ goal, nowMs, isChanged, onClose }: GoalDetailModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -46,7 +47,15 @@ export function GoalDetailModal({ goal, nowMs, onClose }: GoalDetailModalProps) 
   const delta = formatDeltaMinutes(goal.lastDeltaMinutes);
   const latestEntry = goal.history[goal.history.length - 1];
   const isAchieved = goal.status === "achieved" || goal.achievedAt !== null;
-  const reverseHistory = [...goal.history].reverse();
+  const showChangedAccent = !isAchieved && isChanged;
+
+  // Pair each history entry with its chronological predecessor so exact before -> after diffs are visible
+  const reverseHistoryWithPrev = [...goal.history]
+    .map((entry, idx) => ({
+      entry,
+      prevEntry: idx > 0 ? goal.history[idx - 1] : null,
+    }))
+    .reverse();
 
   return (
     <div
@@ -59,7 +68,7 @@ export function GoalDetailModal({ goal, nowMs, onClose }: GoalDetailModalProps) 
       }}
     >
       <div
-        className="modal-panel"
+        className={`modal-panel ${showChangedAccent ? "is-changed" : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="goal-modal-title"
@@ -70,8 +79,20 @@ export function GoalDetailModal({ goal, nowMs, onClose }: GoalDetailModalProps) 
             <div className="modal-eyebrow">
               <span>{goal.domain}</span>
               <span className="eyebrow-dot" aria-hidden="true">·</span>
-              <span className={isAchieved ? "status-achieved" : "status-active"}>
-                {isAchieved ? "Achieved & Locked" : "Active Forecast"}
+              <span
+                className={
+                  isAchieved
+                    ? "status-achieved"
+                    : showChangedAccent
+                      ? "status-changed"
+                      : "status-active"
+                }
+              >
+                {isAchieved
+                  ? "Achieved & Locked"
+                  : showChangedAccent
+                    ? "Changed in Latest Update"
+                    : "Unchanged in Latest Update"}
               </span>
             </div>
             <h2 id="goal-modal-title" className="modal-title">
@@ -117,7 +138,7 @@ export function GoalDetailModal({ goal, nowMs, onClose }: GoalDetailModalProps) 
               aria-valuenow={Number((progress01 * 100).toFixed(2))}
             >
               <div
-                className={`progress-fill ${isAchieved ? "is-achieved" : ""}`}
+                className={`progress-fill ${isAchieved ? "is-achieved" : showChangedAccent ? "is-changed" : ""}`}
                 style={{ width: `${progress01 * 100}%` }}
               />
             </div>
@@ -136,7 +157,7 @@ export function GoalDetailModal({ goal, nowMs, onClose }: GoalDetailModalProps) 
               <dd className={`mono delta-text-${delta.direction}`}>{delta.label}</dd>
             </div>
             <div className="telemetry-item">
-              <dt>Last Audited</dt>
+              <dt>Last Shifted</dt>
               <dd className="mono">{formatTargetDateShort(latestEntry.recordedAt)}</dd>
             </div>
           </dl>
@@ -144,7 +165,7 @@ export function GoalDetailModal({ goal, nowMs, onClose }: GoalDetailModalProps) 
           {/* 100% Resolution Criterion */}
           <section className="detail-section">
             <h3 className="section-label">100% RESOLUTION CRITERION</h3>
-            <div className="criterion-box">
+            <div className={`criterion-box ${showChangedAccent ? "is-changed" : ""}`}>
               <p>{goal.resolutionCriterion}</p>
             </div>
           </section>
@@ -157,25 +178,47 @@ export function GoalDetailModal({ goal, nowMs, onClose }: GoalDetailModalProps) 
 
           {/* Trajectory / History Chart */}
           <section className="detail-section">
-            <GoalHistoryChart goal={goal} liveProgress01={progress01} nowMs={nowMs} />
+            <GoalHistoryChart
+              goal={goal}
+              liveProgress01={progress01}
+              nowMs={nowMs}
+              accent={showChangedAccent ? "orange" : "blue"}
+            />
           </section>
 
           {/* Chronological Update Log */}
           <section className="detail-section">
             <h3 className="section-label">UPDATE LOG</h3>
             <ol className="history-log">
-              {reverseHistory.map((entry, idx) => {
+              {reverseHistoryWithPrev.map(({ entry, prevEntry }, idx) => {
                 const entryDelta = formatDeltaMinutes(entry.deltaMinutes);
+                const pctDiff =
+                  prevEntry !== null ? entry.progressPercent - prevEntry.progressPercent : null;
+
                 return (
                   <li key={`${entry.recordedAt}-${idx}`} className="history-entry">
                     <div className="history-entry-meta">
                       <span className="mono history-recorded">{formatTargetTimestampUtc(entry.recordedAt)}</span>
-                      <span className="mono history-target">
-                        Target: {formatTargetDateShort(entry.predictedTimestamp)}
-                      </span>
                       <span className={`mono delta-chip delta-${entryDelta.direction}`}>
                         {entryDelta.shortLabel}
                       </span>
+                      {pctDiff !== null && Math.abs(pctDiff) >= 0.0001 ? (
+                        <span className="mono history-pct-shift">
+                          {pctDiff >= 0 ? "+" : ""}
+                          {pctDiff.toFixed(4)}%
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="history-target-diff mono">
+                      {prevEntry ? (
+                        <>
+                          <span>{formatTargetTimestampUtc(prevEntry.predictedTimestamp)}</span>
+                          <span className="diff-arrow" aria-hidden="true">→</span>
+                          <span className="diff-after">{formatTargetTimestampUtc(entry.predictedTimestamp)}</span>
+                        </>
+                      ) : (
+                        <span>Baseline target: {formatTargetTimestampUtc(entry.predictedTimestamp)}</span>
+                      )}
                     </div>
                     <p className="history-summary">{entry.summary}</p>
                     {entry.sources && entry.sources.length > 0 && (

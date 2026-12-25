@@ -85,6 +85,7 @@ npm run update:goal -- \
 - Keep `summary` concise (1–2 crisp sentences explaining *what happened* and *why* it shifted the timestamp by that amount).
 - Keep `currentRationale` fresh and cohesive (2–3 sentences synthesizing the overall technical state of the goal, including the newest update).
 - **If ZERO goals had verified news today:** Do not append dummy history entries. Simply update `lastUpdated` to the current UTC minute (`YYYY-MM-DDTHH:MM:00Z`) and increment `dailyUpdateCount` by `1` in `src/data/goals.json`.
+- **Visual Highlighting Behavior:** The frontend automatically highlights goals in **orange** if their latest non-zero shift was recorded within 12 hours of `dataset.lastUpdated`, and keeps all unchanged goals **blue**—so updating `lastUpdated` cleanly on every daily run (even zero-change days) ensures yesterday's shifts return to blue.
 
 ### Step 4 — Run Mandatory Verification Gates
 Every daily run **must** pass all four checks before committing:

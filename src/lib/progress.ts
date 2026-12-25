@@ -98,6 +98,28 @@ export function calculateOverallProgress(
   return clamp(total / goals.length, 0, 1);
 }
 
+export const LATEST_UPDATE_WINDOW_MS = 12 * 60 * 60 * 1000;
+
+/**
+ * Returns true when a goal's latest history entry has a non-zero timestamp shift
+ * recorded within the latest update batch window (<= 12 hours prior to dataset.lastUpdated).
+ * Anchoring to dataset.lastUpdated ensures multi-minute or midnight-crossing batches stay
+ * grouped together, previous days revert to blue on the next daily run, and quiet days
+ * with zero shifts render all goals blue.
+ */
+export function hasGoalChangedInLatestUpdate(
+  goal: Pick<Goal, "history">,
+  lastUpdatedIso: string
+): boolean {
+  const latest = goal.history[goal.history.length - 1];
+  if (!latest || latest.deltaMinutes === 0) return false;
+  const lastUpdatedMs = Date.parse(lastUpdatedIso);
+  const recordedMs = Date.parse(latest.recordedAt);
+  if (Number.isNaN(lastUpdatedMs) || Number.isNaN(recordedMs)) return false;
+  const ageMs = lastUpdatedMs - recordedMs;
+  return ageMs >= 0 && ageMs <= LATEST_UPDATE_WINDOW_MS;
+}
+
 export function sortGoalsByProgress(goals: ReadonlyArray<Goal>, nowMs: number): Goal[] {
   return [...goals].sort((a, b) => {
     const progressDiff = calculateGoalProgress(b, nowMs) - calculateGoalProgress(a, nowMs);

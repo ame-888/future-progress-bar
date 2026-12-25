@@ -4,10 +4,12 @@ import { useEffect, useMemo, useState } from "react";
 import {
   calculateGoalProgress,
   calculateOverallProgress,
+  formatDeltaMinutes,
   formatPercentParts,
   formatTargetDateShort,
   formatTargetTimestampUtc,
   formatUtcClock,
+  hasGoalChangedInLatestUpdate,
   sortGoalsByProgress,
 } from "@/lib/progress";
 import type { GoalsDataset } from "@/lib/types";
@@ -60,6 +62,16 @@ export function FutureProgressApp({ dataset }: FutureProgressAppProps) {
     () => dataset.goals.filter((goal) => goal.status === "achieved" || goal.achievedAt !== null).length,
     [dataset.goals]
   );
+
+  const changedGoalIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const goal of dataset.goals) {
+      if (hasGoalChangedInLatestUpdate(goal, dataset.lastUpdated)) {
+        ids.add(goal.id);
+      }
+    }
+    return ids;
+  }, [dataset.goals, dataset.lastUpdated]);
 
   return (
     <div className="page-shell">
@@ -121,7 +133,19 @@ export function FutureProgressApp({ dataset }: FutureProgressAppProps) {
         {/* Single Flat List of Individual Goal Bars */}
         <section className="goals-section" aria-label="Individual Technological Goals">
           <div className="goals-list-header mono" aria-hidden="true">
-            <span>MILESTONE</span>
+            <span className="goals-list-header-left">
+              <span>MILESTONE</span>
+              <span className="color-legend">
+                <span className="legend-item">
+                  <span className="legend-dot legend-dot-blue" />
+                  Unchanged
+                </span>
+                <span className="legend-item">
+                  <span className="legend-dot legend-dot-orange" />
+                  Changed{changedGoalIds.size > 0 ? ` (${changedGoalIds.size})` : ""}
+                </span>
+              </span>
+            </span>
             <span className="goals-list-header-right">
               <span>TARGET DATE</span>
               <span>PROGRESS</span>
@@ -133,6 +157,8 @@ export function FutureProgressApp({ dataset }: FutureProgressAppProps) {
               const progress01 = calculateGoalProgress(goal, nowMs);
               const pct = formatPercentParts(progress01, 5);
               const isAchieved = goal.status === "achieved" || goal.achievedAt !== null;
+              const isChanged = !isAchieved && changedGoalIds.has(goal.id);
+              const delta = formatDeltaMinutes(goal.lastDeltaMinutes);
               const rank = String(index + 1).padStart(2, "0");
 
               return (
@@ -140,9 +166,9 @@ export function FutureProgressApp({ dataset }: FutureProgressAppProps) {
                   <button
                     type="button"
                     id={`goal-row-${goal.id}`}
-                    className={`goal-row ${isAchieved ? "is-achieved" : ""}`}
+                    className={`goal-row ${isAchieved ? "is-achieved" : isChanged ? "is-changed" : ""}`}
                     onClick={() => setSelectedGoalId(goal.id)}
-                    aria-label={`${goal.title}, ${pct.full}, predicted target ${formatTargetDateShort(goal.predictedTimestamp)}. Open details.`}
+                    aria-label={`${goal.title}, ${pct.full}, predicted target ${formatTargetDateShort(goal.predictedTimestamp)}${isChanged ? `, changed ${delta.label} in latest update` : ", unchanged in latest update"}. Open details.`}
                   >
                     <div className="goal-row-top">
                       <div className="goal-title-wrap">
@@ -152,6 +178,13 @@ export function FutureProgressApp({ dataset }: FutureProgressAppProps) {
                         <span className="goal-title">{goal.title}</span>
                         {isAchieved ? (
                           <span className="goal-achieved-tag mono">ACHIEVED</span>
+                        ) : isChanged ? (
+                          <span
+                            className="goal-changed-tag mono"
+                            title={`Updated in latest audit: ${delta.label}`}
+                          >
+                            {delta.shortLabel}
+                          </span>
                         ) : null}
                       </div>
 
@@ -181,7 +214,7 @@ export function FutureProgressApp({ dataset }: FutureProgressAppProps) {
 
                     <div className="progress-track" aria-hidden="true">
                       <div
-                        className={`progress-fill ${isAchieved ? "is-achieved" : ""}`}
+                        className={`progress-fill ${isAchieved ? "is-achieved" : isChanged ? "is-changed" : ""}`}
                         style={{ width: `${progress01 * 100}%` }}
                       />
                     </div>
@@ -193,7 +226,9 @@ export function FutureProgressApp({ dataset }: FutureProgressAppProps) {
         </section>
 
         <footer className="site-footer mono">
-          <span>Click any milestone to inspect resolution criteria, rationale &amp; forecast history</span>
+          <span>
+            Orange bars shifted in the latest audit · Blue bars held steady · Click any milestone for details
+          </span>
           <span>Last audited {formatTargetTimestampUtc(dataset.lastUpdated)}</span>
         </footer>
       </main>
@@ -202,6 +237,7 @@ export function FutureProgressApp({ dataset }: FutureProgressAppProps) {
         <GoalDetailModal
           goal={selectedGoal}
           nowMs={nowMs}
+          isChanged={changedGoalIds.has(selectedGoal.id)}
           onClose={() => setSelectedGoalId(null)}
         />
       ) : null}

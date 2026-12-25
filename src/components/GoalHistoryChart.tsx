@@ -15,11 +15,34 @@ interface GoalHistoryChartProps {
   goal: Goal;
   liveProgress01: number;
   nowMs: number;
+  accent?: "blue" | "orange";
 }
 
-export function GoalHistoryChart({ goal, liveProgress01, nowMs }: GoalHistoryChartProps) {
+export function GoalHistoryChart({
+  goal,
+  liveProgress01,
+  nowMs,
+  accent = "blue",
+}: GoalHistoryChartProps) {
   const [mode, setMode] = useState<ChartMode>("target");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+
+  const isOrange = accent === "orange";
+  const palette = isOrange
+    ? {
+        deep: "#c2410c",
+        bright: "#f97316",
+        tip: "#ffedd5",
+        halo: "rgba(249, 115, 22, 0.25)",
+        label: "#fed7aa",
+      }
+    : {
+        deep: "#0284c7",
+        bright: "#38bdf8",
+        tip: "#bae6fd",
+        halo: "rgba(56, 189, 248, 0.22)",
+        label: "#bae6fd",
+      };
 
   const entries = goal.history;
 
@@ -53,9 +76,9 @@ export function GoalHistoryChart({ goal, liveProgress01, nowMs }: GoalHistoryCha
           >
             <defs>
               <linearGradient id={`traj-fill-${goal.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#0284c7" stopOpacity="0.65" />
-                <stop offset="85%" stopColor="#38bdf8" stopOpacity="1" />
-                <stop offset="100%" stopColor="#bae6fd" stopOpacity="1" />
+                <stop offset="0%" stopColor={palette.deep} stopOpacity="0.65" />
+                <stop offset="85%" stopColor={palette.bright} stopOpacity="1" />
+                <stop offset="100%" stopColor={palette.tip} stopOpacity="1" />
               </linearGradient>
               <filter id={`traj-glow-${goal.id}`} x="-30%" y="-80%" width="160%" height="260%">
                 <feGaussianBlur stdDeviation="3.5" result="blur" />
@@ -102,14 +125,15 @@ export function GoalHistoryChart({ goal, liveProgress01, nowMs }: GoalHistoryCha
               cx={currentX}
               cy={trackY}
               r="7"
-              fill="rgba(56, 189, 248, 0.22)"
+              fill={palette.halo}
               filter={`url(#traj-glow-${goal.id})`}
             />
-            <circle cx={currentX} cy={trackY} r="4.5" fill="#e0f2fe" stroke="#38bdf8" strokeWidth="2" />
+            <circle cx={currentX} cy={trackY} r="4.5" fill={palette.tip} stroke={palette.bright} strokeWidth="2" />
             <text
               x={Math.min(Math.max(currentX, padLeft + 52), svgWidth - padRight - 52)}
               y={trackY - 18}
               className="svg-highlight-label"
+              style={{ fill: palette.label }}
               textAnchor="middle"
             >
               {nowYear} · {progressPct.toFixed(2)}%
@@ -121,7 +145,7 @@ export function GoalHistoryChart({ goal, liveProgress01, nowMs }: GoalHistoryCha
               cy={trackY}
               r="4.5"
               fill="#0d131d"
-              stroke="#38bdf8"
+              stroke={palette.bright}
               strokeOpacity="0.55"
               strokeWidth="1.5"
             />
@@ -193,7 +217,7 @@ export function GoalHistoryChart({ goal, liveProgress01, nowMs }: GoalHistoryCha
             type="button"
             role="tab"
             aria-selected={mode === "target"}
-            className={`chart-toggle-btn ${mode === "target" ? "is-active" : ""}`}
+            className={`chart-toggle-btn ${mode === "target" ? "is-active" : ""} ${isOrange ? "is-orange" : ""}`}
             onClick={() => setMode("target")}
           >
             Target Date
@@ -202,7 +226,7 @@ export function GoalHistoryChart({ goal, liveProgress01, nowMs }: GoalHistoryCha
             type="button"
             role="tab"
             aria-selected={mode === "progress"}
-            className={`chart-toggle-btn ${mode === "progress" ? "is-active" : ""}`}
+            className={`chart-toggle-btn ${mode === "progress" ? "is-active" : ""} ${isOrange ? "is-orange" : ""}`}
             onClick={() => setMode("progress")}
           >
             Progress %
@@ -230,8 +254,8 @@ export function GoalHistoryChart({ goal, liveProgress01, nowMs }: GoalHistoryCha
         >
           <defs>
             <linearGradient id={`hist-area-${goal.id}`} x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.28" />
-              <stop offset="100%" stopColor="#38bdf8" stopOpacity="0" />
+              <stop offset="0%" stopColor={palette.bright} stopOpacity="0.28" />
+              <stop offset="100%" stopColor={palette.bright} stopOpacity="0" />
             </linearGradient>
           </defs>
 
@@ -258,7 +282,7 @@ export function GoalHistoryChart({ goal, liveProgress01, nowMs }: GoalHistoryCha
 
           {/* Area fill & line */}
           <path d={areaPath} fill={`url(#hist-area-${goal.id})`} />
-          <path d={linePath} fill="none" stroke="#38bdf8" strokeWidth="2.2" strokeLinejoin="round" />
+          <path d={linePath} fill="none" stroke={palette.bright} strokeWidth="2.2" strokeLinejoin="round" />
 
           {/* Interactive nodes */}
           {points.map((point, idx) => {
@@ -269,8 +293,8 @@ export function GoalHistoryChart({ goal, liveProgress01, nowMs }: GoalHistoryCha
                   cx={point.x}
                   cy={point.y}
                   r={isSelected ? 5 : 3.2}
-                  fill={isSelected ? "#e0f2fe" : "#0a1019"}
-                  stroke="#38bdf8"
+                  fill={isSelected ? palette.tip : "#0a1019"}
+                  stroke={palette.bright}
                   strokeWidth={isSelected ? 2 : 1.5}
                 />
                 <circle
