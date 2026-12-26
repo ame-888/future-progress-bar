@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "baselineTimestamp": "2000-01-01T00:00:00Z",
-  "lastUpdated": "2026-12-23T19:00:00Z",
-  "dailyUpdateCount": 1,
+  "lastUpdated": "2026-12-26T17:04:00Z",
+  "dailyUpdateCount": 2,
   "goals": [
     {
       "id": "fault-tolerant-quantum-computer",
@@ -10,10 +10,10 @@
       "domain": "Computing",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2036-09-18T14:30:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2036-09-18T02:30:00Z",
+      "lastDeltaMinutes": -720,
       "resolutionCriterion": "A commercially accessible (cloud or on-premise) universal gate-model quantum computer operates at least 1,000 error-corrected logical qubits with logical two-qubit gate error rates at or below 1e-6, demonstrated executing arbitrary deep non-Clifford quantum circuits (at least 10^8 logical gate operations) without algorithmic post-selection.",
-      "currentRationale": "Quantum error correction crossed major scaling milestones in 2026: Quantinuum demonstrated a 10x error-correction distance-scaling record in October 2026, Infleqtion entangled 30 logical qubits in September 2026, and IBM published a peer-reviewed roadmap targeting 200 logical qubits by 2029 and 2,000 shortly thereafter. Translating early tens-of-logical-qubits systems into commercially accessible machines with >=1,000 logical qubits, universal magic-state distillation, and <=1e-6 logical error rates realistically places completion in late 2036.",
+      "currentRationale": "Quantum computing progress now pairs late-2026 logical-qubit distance scaling (Quantinuum 10x record, Infleqtion 30 logical qubits, IBM roadmap) with QuTech's Dec 24, 2026 Science milestone demonstrating cavity-free on-chip broadband waveguides (8,336 fabricated at 99% yield) for linking quantum compute modules, alongside Stony Brook's arXiv:2612.41425 learned compiler reducing coherent errors 1.7x-3.0x on IBM Heron r2 chips. Because the interconnect demo remains a two-node ~73%-fidelity link, reaching >=1,000 commercially accessible logical qubits at <=1e-6 error rates remains anchored to late 2036.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -36,6 +36,20 @@
               "title": "IBM Research: Toward Large-Scale Fault-Tolerant Quantum Computing",
               "url": "https://research.ibm.com/publications/quantum-computing-toward-large-scale-920-am-fault-tolerant-quantum-computing",
               "date": "2026-02-15"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-26T17:04:00Z",
+          "predictedTimestamp": "2036-09-18T02:30:00Z",
+          "progressPercent": 73.5021,
+          "deltaMinutes": -720,
+          "summary": "QuTech and TU Delft published a Science study (doi:10.1126/science.aej9605) demonstrating heralded remote entanglement between two diamond tin-vacancy spin qubits integrated in 99%-yield broadband waveguides, advancing scalable modular interconnects.",
+          "sources": [
+            {
+              "title": "QuTech / TU Delft: Quantum Network Link Demonstrated Between Scalable On-Chip Qubits (Science, 2026)",
+              "url": "https://qutech.nl/2026/12/24/quantum-network-link-on-chip-qubits/",
+              "date": "2026-12-24"
             }
           ]
         }
@@ -106,10 +120,10 @@
       "domain": "Autonomy",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2039-10-29T13:00:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2039-10-29T07:00:00Z",
+      "lastDeltaMinutes": -360,
       "resolutionCriterion": "A commercially available passenger vehicle is formally certified to SAE J3016 Level 5 autonomy—built with zero steering wheel, pedals, or human driver controls—and operates autonomously on any mapped or unmapped public road drivable by a licensed human across all weather conditions (including snow, dense fog, and rural gravel) with zero geographic geofencing.",
-      "currentRationale": "SAE Level 4 robotaxis scaled rapidly in 2026, with Waymo reaching 15 cities and nearly one million paid weekly rides while reporting 84% fewer injury crashes than human drivers, alongside ongoing expansion of Tesla's autonomous fleet. Yet the long tail separating geofenced Level 4 from universal, unmapped, all-weather, zero-control SAE Level 5 certification—covering snowstorms, unmarked rural roads, and extreme edge cases—remains a major technical and validation hurdle.",
+      "currentRationale": "Geofenced Level 4 deployments scaled rapidly in 2026 (Waymo at ~1M weekly rides across 15 cities, plus Tesla's late-Dec 23 second private Austin Cybercab handover), and regulatory certification paths advanced as Japan's MLIT formally promulgated UN-harmonized Level 3/4 safety rules and steering-wheel/pedal exemptions for driverless vehicles on Dec 25, 2026. Because the framework governs Level 3/4 rather than unrestricted all-weather Level 5—and neither Cybercab nor FSD holds Japanese approval—the full unmapped Level 5 horizon shifts only modestly within late 2039.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -122,6 +136,20 @@
               "title": "Waymo ends 2026 in 15 cities and with nearly a million rides per week",
               "url": "https://seekingalpha.com/news/4685877-waymo-ends-2026-in-15-cities-and-with-nearly-a-million-rides-per-week",
               "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-26T17:04:00Z",
+          "predictedTimestamp": "2039-10-29T07:00:00Z",
+          "progressPercent": 67.761,
+          "deltaMinutes": -360,
+          "summary": "Japan's MLIT formally promulgated vehicle safety standard amendments exempting driverless cars without a driver's seat from steering-wheel, pedal, and mirror rules starting Dec 27, 2026, and adopting the UN WP.29 Level 3/4 standard effective Jan 30, 2027.",
+          "sources": [
+            {
+              "title": "Japan MLIT: Domestic Adoption of First International Automated Driving System Standard & Driverless Rules",
+              "url": "https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html",
+              "date": "2026-12-25"
             }
           ]
         }
@@ -261,10 +289,10 @@
       "domain": "Medicine",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2049-04-18T12:00:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2049-04-18T04:00:00Z",
+      "lastDeltaMinutes": -480,
       "resolutionCriterion": "Regulatory-approved, clinically available therapeutic regimens achieve at least 95% 5-year disease-free remission across all 15 highest-mortality adult solid and hematologic cancer types—explicitly including metastatic (Stage IV) presentations—as verified in multi-center clinical cohorts.",
-      "currentRationale": "Overall 5-year cancer survival climbed to 70% in 2026 thanks to checkpoint inhibitors, ADCs, and personalized neoantigen vaccines (with ASCO 2026 confirming 49% sustained 5-year melanoma recurrence reduction). However, achieving >=95% 5-year disease-free remission in metastatic Stage IV solid tumors—especially pancreatic adenocarcinoma, glioblastoma, and refractory lung cancer—demands conquering tumor heterogeneity, immune-desert microenvironments, and adaptive drug resistance, plus a mandatory 5-year clinical verification tail.",
+      "currentRationale": "Overall 5-year cancer survival reached 70% in 2026, and targeted metastatic solid-tumor options expanded further on Dec 24, 2026 with NMPA approval of lunbotinib for RET fusion-positive NSCLC (30-month OS of 65.1% treatment-naive / 58.3% pre-treated; intracranial cORR of 75.0%-82.6%), while US/EU/UK Phase II trials continue. Because RET fusions represent ~1.4%-2.5% of NSCLC and follow-up remains under 5 years, broad >=95% 5-year disease-free remission across all 15 highest-mortality metastatic cancers remains a late-2040s milestone.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -282,6 +310,20 @@
               "title": "ASCO 2026: Personalized Cancer Vaccine Sustains 49% Melanoma Reduction at 5 Years",
               "url": "https://ecancer.org/en/news/28383-asco-2026-cancer-vaccine-sustains-49-percent-melanoma-reduction-after-5-years",
               "date": "2026-06-02"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-26T17:04:00Z",
+          "predictedTimestamp": "2049-04-18T04:00:00Z",
+          "progressPercent": 54.7438,
+          "deltaMinutes": -480,
+          "summary": "China's NMPA approved Kelun-Biotech and Ellipses Pharma's lunbotinib (A400/EP0031), a CNS-penetrant selective RET inhibitor for locally advanced or metastatic NSCLC, delivering 81.3%-87.1% cORR and 26%-35% complete brain-metastasis disappearance.",
+          "sources": [
+            {
+              "title": "Kelun-Biotech Announces NMPA Approval of Lunbotinib Fumarate Capsules for RET Fusion-Positive NSCLC",
+              "url": "https://www.prnewswire.com/news-releases/kelun-biotech-announces-nmpa-approval-of-lunbotinib-fumarate-capsules-for-the-treatment-of-ret-fusion-positive-nsclc-302974744.html",
+              "date": "2026-12-24"
             }
           ]
         }
@@ -513,10 +555,10 @@
       "domain": "Neurotech",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2076-06-27T20:00:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2076-06-27T18:00:00Z",
+      "lastDeltaMinutes": -120,
       "resolutionCriterion": "A commercially available, regulatory-cleared bidirectional brain-computer interface simultaneously delivers high-resolution real-time synthetic sensation across all five primary modalities (vision, audition, somatosensation/proprioception, olfaction, gustation) while safely intercepting physical motor signals, achieving perceptual indistinguishability from physical reality in blinded psychophysical evaluations.",
-      "currentRationale": "Implantable BCIs crossed an important threshold in late 2026 as Neuralink gained FDA clearance for its LINK Pivotal Study (November 2026) and demonstrated robotic-arm embodiment in clinical trials alongside Synchron's endovascular progress. However, current clinical BCIs read low-bandwidth motor/speech intent from hundreds-to-thousands of channels; safely writing millions of synchronized sensory channels across all five modalities while reversibly gating brainstem/spinal motor output for healthy consumers remains a half-century frontier.",
+      "currentRationale": "Implantable BCIs gained clinical momentum in late 2026 via Neuralink's FDA LINK Pivotal Study clearance and robotic-arm embodiment, complemented by NeuroXess's Dec 24, 2026 company prospectus disclosure of >10,000 hours of chronic wireless operation and multi-week calibration stability in a single paraplegic patient. While encouraging for long-term implant durability, this self-reported single-patient motor read-out leaves the core half-century challenge—safe, commercial, high-bandwidth five-sense write-in and reversible motor gating—largely intact.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -534,6 +576,20 @@
               "title": "Neuralink: Robotic Arm Embodiment to Restore Physical Autonomy",
               "url": "https://neuralink.com/updates/robotic-arm-embodiment/",
               "date": "2026-12-08"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-26T17:04:00Z",
+          "predictedTimestamp": "2076-06-27T18:00:00Z",
+          "progressPercent": 35.281,
+          "deltaMinutes": -120,
+          "summary": "NeuroXess disclosed in its Dec 24, 2026 prospectus update that its first paraplegic recipient of a wireless subdural motor BCI surpassed 10,000+ hours of in-body operation with 4-week single-calibration exoskeleton walking (90% accuracy, <50 ms latency).",
+          "sources": [
+            {
+              "title": "VCBeat Health: NeuroXess Files Prospectus and Discloses 10,000+ Hour Motor BCI Clinical Progress",
+              "url": "https://www.vcbeathealth.com/article/66926",
+              "date": "2026-12-24"
             }
           ]
         }
