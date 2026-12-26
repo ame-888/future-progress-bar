@@ -1,0 +1,68 @@
+name: Auto-Merge Daily Forecast Updates
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: auto-merge-daily-update
+  cancel-in-progress: false
+
+jobs:
+  validate-and-merge:
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login == 'ame-888' &&
+      startsWith(github.event.pull_request.head.ref, 'chore/daily-update-') &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout merged PR state
+        uses: actions/checkout@v4
+
+      - name: Verify only src/data/goals.json changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          FILES=$(gh pr view "$PR_NUMBER" --repo "${{ github.repository }}" --json files --jq '.files[].path')
+          echo "Changed files:"
+          echo "$FILES"
+          if [ "$FILES" != "src/data/goals.json" ]; then
+            echo "::error::Refusing to auto-merge: PR must modify only src/data/goals.json"
+            exit 1
+          fi
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Validate goals dataset and run unit tests
+        run: |
+          npm run validate:goals
+          npm test
+
+      - name: Install dependencies, lint, and build
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Squash-merge PR into main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          STATE=$(gh pr view "$PR_NUMBER" --repo "${{ github.repository }}" --json state --jq '.state')
+          if [ "$STATE" = "MERGED" ]; then
+            echo "PR #$PR_NUMBER is already merged."
+            exit 0
+          fi
+          gh pr merge "$PR_NUMBER" --repo "${{ github.repository }}" --squash --delete-branch
