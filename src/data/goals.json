@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "baselineTimestamp": "2000-01-01T00:00:00Z",
-  "lastUpdated": "2026-12-23T19:00:00Z",
-  "dailyUpdateCount": 1,
+  "lastUpdated": "2026-12-26T16:51:00Z",
+  "dailyUpdateCount": 2,
   "goals": [
     {
       "id": "fault-tolerant-quantum-computer",
@@ -10,10 +10,10 @@
       "domain": "Computing",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2036-09-18T14:30:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2036-09-18T10:30:00Z",
+      "lastDeltaMinutes": -240,
       "resolutionCriterion": "A commercially accessible (cloud or on-premise) universal gate-model quantum computer operates at least 1,000 error-corrected logical qubits with logical two-qubit gate error rates at or below 1e-6, demonstrated executing arbitrary deep non-Clifford quantum circuits (at least 10^8 logical gate operations) without algorithmic post-selection.",
-      "currentRationale": "Quantum error correction crossed major scaling milestones in 2026: Quantinuum demonstrated a 10x error-correction distance-scaling record in October 2026, Infleqtion entangled 30 logical qubits in September 2026, and IBM published a peer-reviewed roadmap targeting 200 logical qubits by 2029 and 2,000 shortly thereafter. Translating early tens-of-logical-qubits systems into commercially accessible machines with >=1,000 logical qubits, universal magic-state distillation, and <=1e-6 logical error rates realistically places completion in late 2036.",
+      "currentRationale": "Quantum error correction crossed major scaling milestones in 2026—Quantinuum's 10x distance-scaling record, Infleqtion's 30 entangled logical qubits, and IBM's peer-reviewed 200-to-2,000 logical qubit roadmap—with late-December preprints such as TRAQ (arXiv:2612.40740) advancing sub-microsecond FPGA dynamic decoding for fast transversal gates and feed-forward non-Clifford circuits. Translating tens-of-logical-qubits demos into commercial systems with >=1,000 logical qubits and <=1e-6 two-qubit error rates realistically targets late 2036.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -38,6 +38,20 @@
               "date": "2026-02-15"
             }
           ]
+        },
+        {
+          "recordedAt": "2026-12-26T16:51:00Z",
+          "predictedTimestamp": "2036-09-18T10:30:00Z",
+          "progressPercent": 73.5002,
+          "deltaMinutes": -240,
+          "summary": "On Dec 24, 2026, MIT, Harvard, UCLA, and Politecnico di Milano researchers posted TRAQ (arXiv:2612.40740), an FPGA neural decoder achieving 0.84-1.26 us reaction times for dynamic transversal surface-code circuits with feed-forward, alongside a separate preprint on high-rate semi-hyperbolic tile codes. As unrefereed preprints addressing decoding latency and qubit overhead, they warrant a modest Tier 1 acceleration.",
+          "sources": [
+            {
+              "title": "Real-Time Dynamic Decoding for Fast Transversal Architectures (arXiv:2612.40740)",
+              "url": "https://arxiv.org/abs/2612.40740",
+              "date": "2026-12-24"
+            }
+          ]
         }
       ]
     },
@@ -47,10 +61,10 @@
       "domain": "Robotics",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2037-04-12T15:00:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2037-04-12T12:00:00Z",
+      "lastDeltaMinutes": -180,
       "resolutionCriterion": "At least one commercially sold bipedal humanoid robot priced at or below the inflation-adjusted average new passenger car ($50,000 USD in 2026 dollars) autonomously completes at least 90% of a standardized multi-domain benchmark of unstructured household chores and light industrial manipulation tasks in novel environments with zero human teleoperation.",
-      "currentRationale": "Hardware unit prices dropped dramatically by late 2026—with Unitree G1 listed at $13,500, 1X NEO targeting $20,000, Tesla initiating Optimus pilot production at Fremont in October 2026, and Figure 03 deploying in factory settings. However, reliable zero-teleoperation dexterity, long-horizon failure recovery, and safe household generalization across >=90% of unstructured tasks remain a decade-scale embodied AI and tactile-hardware challenge.",
+      "currentRationale": "Hardware prices compressed sharply in 2026 ($13,500 Unitree G1 list, $20,000 1X NEO target, Optimus pilot production, Figure 03 factory rollouts), and Unitree reported preliminary auto-parts workstation trials of its dual-arm G1-D with transferable manipulation skills in late December 2026. Achieving >=90% zero-teleoperation completion across unstructured household and light-industrial benchmarks on a sub-$50,000 bipedal humanoid remains a decade-scale embodied AI and reliability challenge.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -63,6 +77,20 @@
               "title": "Humanoid Robot Price 2026: Every Listed Price",
               "url": "https://themimic.io/articles/humanoid-robot-price-2026",
               "date": "2026-11-17"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-26T16:51:00Z",
+          "predictedTimestamp": "2037-04-12T12:00:00Z",
+          "progressPercent": 72.3879,
+          "deltaMinutes": -180,
+          "summary": "On Dec 24, 2026, Unitree disclosed preliminary car-parts factory trials using dual-arm G1-D units, reporting cross-station skill transfer with minimal extra data collection. Because it involves fixed/wheeled-base units with undisclosed counts and efficiency gains rather than bipedal zero-teleoperation generalization, it receives a small Tier 1 nudge.",
+          "sources": [
+            {
+              "title": "Unitree brings humanoid robots to a car parts line as it pivots to industry",
+              "url": "https://thenextweb.com/news/unitree-g1-d-humanoids-car-parts-factory",
+              "date": "2026-12-24"
             }
           ]
         }
@@ -106,10 +134,10 @@
       "domain": "Autonomy",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2039-10-29T13:00:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2039-10-27T13:00:00Z",
+      "lastDeltaMinutes": -2880,
       "resolutionCriterion": "A commercially available passenger vehicle is formally certified to SAE J3016 Level 5 autonomy—built with zero steering wheel, pedals, or human driver controls—and operates autonomously on any mapped or unmapped public road drivable by a licensed human across all weather conditions (including snow, dense fog, and rural gravel) with zero geographic geofencing.",
-      "currentRationale": "SAE Level 4 robotaxis scaled rapidly in 2026, with Waymo reaching 15 cities and nearly one million paid weekly rides while reporting 84% fewer injury crashes than human drivers, alongside ongoing expansion of Tesla's autonomous fleet. Yet the long tail separating geofenced Level 4 from universal, unmapped, all-weather, zero-control SAE Level 5 certification—covering snowstorms, unmarked rural roads, and extreme edge cases—remains a major technical and validation hurdle.",
+      "currentRationale": "SAE Level 4 robotaxis scaled rapidly in 2026, with Waymo reaching 15 cities and nearly one million weekly rides, and Tesla completing its first private delivery of a pedal- and wheel-free Cybercab ($29,990 plus $299/month) in December 2026. Yet Cybercab ownership stays restricted to approved Austin, Dallas, and Miami geofences under an open NHTSA FMVSS compliance inquiry, leaving universal, unmapped, all-weather SAE Level 5 certification a major multi-year hurdle.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -122,6 +150,20 @@
               "title": "Waymo ends 2026 in 15 cities and with nearly a million rides per week",
               "url": "https://seekingalpha.com/news/4685877-waymo-ends-2026-in-15-cities-and-with-nearly-a-million-rides-per-week",
               "date": "2026-12-22"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-26T16:51:00Z",
+          "predictedTimestamp": "2039-10-27T13:00:00Z",
+          "progressPercent": 67.7691,
+          "deltaMinutes": -2880,
+          "summary": "Tesla delivered its first steering-wheel- and pedal-free Cybercab to a private customer in Austin on Dec 23, 2026, validating initial consumer handover of a control-free vehicle. The shift is tempered because operation remains geofenced to approved robotaxi zones (Austin, Dallas, Miami) amid an open NHTSA safety-certification investigation.",
+          "sources": [
+            {
+              "title": "Tesla delivers its first Cybercab to a private customer",
+              "url": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/",
+              "date": "2026-12-23"
             }
           ]
         }
@@ -229,10 +271,10 @@
       "domain": "Space",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2048-11-20T16:00:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2048-11-19T16:00:00Z",
+      "lastDeltaMinutes": -1440,
       "resolutionCriterion": "A continuously inhabited lunar surface settlement sustains at least 100 simultaneous human residents for at least 365 consecutive Earth days while producing at least 80% by mass of its operational water, breathable oxygen, and newly added radiation-shielding or structural habitat materials locally via lunar in-situ resource utilization (ISRU).",
-      "currentRationale": "Artemis II returned astronauts safely from lunar orbit in 2026 and NASA awarded lunar terrain vehicle contracts in May 2026, while Artemis III was re-scoped as a 2027 LEO docking test ahead of 2028+ crewed lunar landings. Moving from early 4-person sortie camps to a continuously crewed 100-person base with industrial-scale polar ice extraction, lunar oxygen production, nuclear surface power, and >=80% local regolith construction realistically takes roughly two decades of cislunar buildout.",
+      "currentRationale": "Following Artemis II's 2026 lunar flyby, NASA advanced Artemis III in late December 2026 by completing SLS core/booster engineering tests ahead of Pad 39B tanking tests, verifying Starship test-lander docking compatibility with Orion, baselining Axiom sortie-suit demos on Blue Moon, and moving JPL's MoonFall South Pole ice-scouting drones into hardware build for late 2028. Scaling from initial sortie missions to a continuously inhabited 100-person settlement with >=80% local ISRU still requires roughly two decades of heavy-lift and surface-power deployment.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -252,6 +294,20 @@
               "date": "2026-05-26"
             }
           ]
+        },
+        {
+          "recordedAt": "2026-12-26T16:51:00Z",
+          "predictedTimestamp": "2048-11-19T16:00:00Z",
+          "progressPercent": 55.2021,
+          "deltaMinutes": -1440,
+          "summary": "On Dec 23, 2026, NASA reported Artemis III SLS/Orion hardware ready for Pad 39B tanking-test rollout and completed Starship docking-adapter fit checks at Marshall, while JPL moved the Phase 1 MoonFall lunar-drone mission into hardware fabrication for 2028 launch. These tangible integration steps modestly pull forward the cislunar buildout timeline.",
+          "sources": [
+            {
+              "title": "NASA Advances Artemis III Rocket Test Preparations, Spacecraft Build",
+              "url": "https://www.nasa.gov/blogs/missions/2026/12/23/nasa-advances-artemis-iii-rocket-test-preparations-spacecraft-build/",
+              "date": "2026-12-23"
+            }
+          ]
         }
       ]
     },
@@ -261,10 +317,10 @@
       "domain": "Medicine",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2049-04-18T12:00:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2049-04-18T04:00:00Z",
+      "lastDeltaMinutes": -480,
       "resolutionCriterion": "Regulatory-approved, clinically available therapeutic regimens achieve at least 95% 5-year disease-free remission across all 15 highest-mortality adult solid and hematologic cancer types—explicitly including metastatic (Stage IV) presentations—as verified in multi-center clinical cohorts.",
-      "currentRationale": "Overall 5-year cancer survival climbed to 70% in 2026 thanks to checkpoint inhibitors, ADCs, and personalized neoantigen vaccines (with ASCO 2026 confirming 49% sustained 5-year melanoma recurrence reduction). However, achieving >=95% 5-year disease-free remission in metastatic Stage IV solid tumors—especially pancreatic adenocarcinoma, glioblastoma, and refractory lung cancer—demands conquering tumor heterogeneity, immune-desert microenvironments, and adaptive drug resistance, plus a mandatory 5-year clinical verification tail.",
+      "currentRationale": "Overall 5-year cancer survival reached 70% in 2026, reinforced by personalized neoantigen vaccines (49% sustained 5-year melanoma recurrence reduction) and targeted approvals such as China's December 2026 NMPA approval of CNS-penetrant RET inhibitor Lunbotinib (with FDA-cleared Phase II trials ongoing in the US, UK, and EU). Reaching >=95% 5-year disease-free remission across all 15 highest-mortality metastatic Stage IV cancers—including pancreatic adenocarcinoma and glioblastoma—still requires overcoming tumor heterogeneity, resistance, and the 5-year verification tail.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -282,6 +338,20 @@
               "title": "ASCO 2026: Personalized Cancer Vaccine Sustains 49% Melanoma Reduction at 5 Years",
               "url": "https://ecancer.org/en/news/28383-asco-2026-cancer-vaccine-sustains-49-percent-melanoma-reduction-after-5-years",
               "date": "2026-06-02"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-26T16:51:00Z",
+          "predictedTimestamp": "2049-04-18T04:00:00Z",
+          "progressPercent": 54.7437,
+          "deltaMinutes": -480,
+          "summary": "China's NMPA approved Kelun-Biotech's CNS-penetrant selective RET inhibitor Lunbotinib (A400/EP0031) on Dec 24, 2026, delivering 81.3%-87.1% cORR and 75.0%-82.6% intracranial response rates in metastatic RET fusion-positive NSCLC. Because it addresses a rare 1.4%-2.5% molecular subset regionally and is still in Phase II outside Asia, the shift is a modest stepping-stone adjustment.",
+          "sources": [
+            {
+              "title": "Kelun-Biotech Announces NMPA Approval of Lunbotinib Fumarate Capsules for the Treatment of RET Fusion-Positive NSCLC",
+              "url": "https://www.prnewswire.com/news-releases/kelun-biotech-announces-nmpa-approval-of-lunbotinib-fumarate-capsules-for-the-treatment-of-ret-fusion-positive-nsclc-302974744.html",
+              "date": "2026-12-24"
             }
           ]
         }
