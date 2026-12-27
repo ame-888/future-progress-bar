@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "baselineTimestamp": "2000-01-01T00:00:00Z",
-  "lastUpdated": "2026-12-26T17:04:00Z",
-  "dailyUpdateCount": 2,
+  "lastUpdated": "2026-12-27T17:13:00Z",
+  "dailyUpdateCount": 3,
   "goals": [
     {
       "id": "fault-tolerant-quantum-computer",
@@ -120,10 +120,10 @@
       "domain": "Autonomy",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2039-10-29T07:00:00Z",
-      "lastDeltaMinutes": -360,
+      "predictedTimestamp": "2039-10-29T06:00:00Z",
+      "lastDeltaMinutes": -60,
       "resolutionCriterion": "A commercially available passenger vehicle is formally certified to SAE J3016 Level 5 autonomy—built with zero steering wheel, pedals, or human driver controls—and operates autonomously on any mapped or unmapped public road drivable by a licensed human across all weather conditions (including snow, dense fog, and rural gravel) with zero geographic geofencing.",
-      "currentRationale": "Geofenced Level 4 deployments scaled rapidly in 2026 (Waymo at ~1M weekly rides across 15 cities, plus Tesla's late-Dec 23 second private Austin Cybercab handover), and regulatory certification paths advanced as Japan's MLIT formally promulgated UN-harmonized Level 3/4 safety rules and steering-wheel/pedal exemptions for driverless vehicles on Dec 25, 2026. Because the framework governs Level 3/4 rather than unrestricted all-weather Level 5—and neither Cybercab nor FSD holds Japanese approval—the full unmapped Level 5 horizon shifts only modestly within late 2039.",
+      "currentRationale": "Geofenced Level 4 services scaled in 2026 (Waymo ~1M weekly rides; Tesla's Dec 23 private Austin Cybercab handover) and Japan promulgated driverless L3/L4 exemptions effective Dec 27, while BYD's Dec 27 God's Eye B6 MoE rollout extends urban navigation-assisted driving to >3M budget vision-only vehicles alongside a >270M km/day driving-data fleet and deepened Horizon Robotics chip ties ($49.8M initial subscription disclosed Dec 27). Because God's Eye C remains supervised Level 2+ and BYD cautioned that China's consumer L3 legal/insurance rules won't arrive until 2028 (after July 2027 compliance testing begins), the unmapped all-weather Level 5 target shifts only slightly within late 2039.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -150,6 +150,20 @@
               "title": "Japan MLIT: Domestic Adoption of First International Automated Driving System Standard & Driverless Rules",
               "url": "https://www.mlit.go.jp/report/press/jidosha10_hh_000367.html",
               "date": "2026-12-25"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-27T17:13:00Z",
+          "predictedTimestamp": "2039-10-29T06:00:00Z",
+          "progressPercent": 67.7681,
+          "deltaMinutes": -60,
+          "summary": "BYD unveiled its God's Eye B6 MoE driving foundation model (7B cloud-distilled vision-only model on 100-TOPS hardware) and started its largest-ever OTA rollout bringing free city navigation-assisted driving to >3M vehicles (including the ~$9,835 Seagull), tempered by guidance that China's consumer L3 legal/insurance framework won't be ready until 2028.",
+          "sources": [
+            {
+              "title": "CnEVPost: BYD Brings City Navigation to Budget Models Covering 3 Million Users in China",
+              "url": "https://cnevpost.com/2026/12/27/byd-brings-tesla-fsd-like-city-navigation-to-budget-models/",
+              "date": "2026-12-27"
             }
           ]
         }
