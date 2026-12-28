@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "baselineTimestamp": "2000-01-01T00:00:00Z",
-  "lastUpdated": "2026-12-27T17:13:00Z",
-  "dailyUpdateCount": 3,
+  "lastUpdated": "2026-12-28T17:08:00Z",
+  "dailyUpdateCount": 4,
   "goals": [
     {
       "id": "fault-tolerant-quantum-computer",
@@ -120,10 +120,10 @@
       "domain": "Autonomy",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2039-10-29T06:00:00Z",
-      "lastDeltaMinutes": -60,
+      "predictedTimestamp": "2039-10-29T05:30:00Z",
+      "lastDeltaMinutes": -30,
       "resolutionCriterion": "A commercially available passenger vehicle is formally certified to SAE J3016 Level 5 autonomy—built with zero steering wheel, pedals, or human driver controls—and operates autonomously on any mapped or unmapped public road drivable by a licensed human across all weather conditions (including snow, dense fog, and rural gravel) with zero geographic geofencing.",
-      "currentRationale": "Geofenced Level 4 services scaled in 2026 (Waymo ~1M weekly rides; Tesla's Dec 23 private Austin Cybercab handover) and Japan promulgated driverless L3/L4 exemptions effective Dec 27, while BYD's Dec 27 God's Eye B6 MoE rollout extends urban navigation-assisted driving to >3M budget vision-only vehicles alongside a >270M km/day driving-data fleet and deepened Horizon Robotics chip ties ($49.8M initial subscription disclosed Dec 27). Because God's Eye C remains supervised Level 2+ and BYD cautioned that China's consumer L3 legal/insurance rules won't arrive until 2028 (after July 2027 compliance testing begins), the unmapped all-weather Level 5 target shifts only slightly within late 2039.",
+      "currentRationale": "Geofenced Level 4 services scaled in 2026 (Waymo ~1M weekly rides; Tesla's Dec 23 private Austin Cybercab handover) and Japan enacted driverless L3/L4 exemptions on Dec 27, while China's L2+ driving foundation models rapidly improved via BYD's Dec 27 God's Eye B6 MoE rollout (>3M budget cars) and Nio's Dec 28 NWM 3.0 OTA (>800,000 vehicles, cutting latency 54% and complex interventions 40% simultaneously across Orin X and Shenji NX9031 chips). Because NWM 3.0—like Sweden's Dec 28 provisional acceptance of Tesla Assisted Driving ahead of the January EU ruling—remains supervised Level 2+ assistance rather than driver-out autonomy, the unmapped all-weather Level 5 target shifts only modestly within late 2039.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -164,6 +164,20 @@
               "title": "CnEVPost: BYD Brings City Navigation to Budget Models Covering 3 Million Users in China",
               "url": "https://cnevpost.com/2026/12/27/byd-brings-tesla-fsd-like-city-navigation-to-budget-models/",
               "date": "2026-12-27"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-28T17:08:00Z",
+          "predictedTimestamp": "2039-10-29T05:30:00Z",
+          "progressPercent": 67.775,
+          "deltaMinutes": -30,
+          "summary": "Nio began rolling out its Nio World Model 3.0 (NWM 3.0) OTA update to >800,000 vehicles across both Nvidia Orin X and in-house Shenji NX9031 chips, reporting 54% lower control latency, 40% fewer complex-scenario interventions, and a 100 km/h urban navigation-assisted driving limit.",
+          "sources": [
+            {
+              "title": "CnEVPost: Nio Rolls Out Vehicle System Updates Bringing NWM 3.0 to Over 800,000 Users",
+              "url": "https://cnevpost.com/2026/12/28/nio-system-updates-nwm-3-0/",
+              "date": "2026-12-28"
             }
           ]
         }
@@ -271,10 +285,10 @@
       "domain": "Space",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2048-11-20T16:00:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2048-11-20T14:00:00Z",
+      "lastDeltaMinutes": -120,
       "resolutionCriterion": "A continuously inhabited lunar surface settlement sustains at least 100 simultaneous human residents for at least 365 consecutive Earth days while producing at least 80% by mass of its operational water, breathable oxygen, and newly added radiation-shielding or structural habitat materials locally via lunar in-situ resource utilization (ISRU).",
-      "currentRationale": "Artemis II returned astronauts safely from lunar orbit in 2026 and NASA awarded lunar terrain vehicle contracts in May 2026, while Artemis III was re-scoped as a 2027 LEO docking test ahead of 2028+ crewed lunar landings. Moving from early 4-person sortie camps to a continuously crewed 100-person base with industrial-scale polar ice extraction, lunar oxygen production, nuclear surface power, and >=80% local regolith construction realistically takes roughly two decades of cislunar buildout.",
+      "currentRationale": "Following Artemis II's circumlunar flight and May 2026 lunar terrain vehicle awards, NASA rolled the Artemis III SLS short stack to Launch Pad 39B on Dec 28, 2026 to prepare for a cryogenic tanking test ahead of the 2027 14-day LEO rendezvous with Blue Origin and SpaceX lander test articles. Keeping Artemis III hardware testing on schedule incrementally de-risks the path toward 2028+ crewed lunar landings, though scaling to a continuously inhabited 100-person base with >=80% ISRU still requires roughly two decades of cislunar buildout.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -294,6 +308,20 @@
               "date": "2026-05-26"
             }
           ]
+        },
+        {
+          "recordedAt": "2026-12-28T17:08:00Z",
+          "predictedTimestamp": "2048-11-20T14:00:00Z",
+          "progressPercent": 55.2105,
+          "deltaMinutes": -120,
+          "summary": "NASA rolled the Artemis III SLS short stack (core stage and twin solid rocket boosters) out to Launch Pad 39B at Kennedy Space Center on Dec 28 for an upcoming cryogenic tanking test of redesigned propellant connectors ahead of the 2027 crewed LEO docking rehearsal.",
+          "sources": [
+            {
+              "title": "NASA: Artemis III SLS Short Stack Rolls to Pad for Tanking Test",
+              "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/",
+              "date": "2026-12-28"
+            }
+          ]
         }
       ]
     },
@@ -303,10 +331,10 @@
       "domain": "Medicine",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2049-04-18T04:00:00Z",
-      "lastDeltaMinutes": -480,
+      "predictedTimestamp": "2049-04-18T02:00:00Z",
+      "lastDeltaMinutes": -120,
       "resolutionCriterion": "Regulatory-approved, clinically available therapeutic regimens achieve at least 95% 5-year disease-free remission across all 15 highest-mortality adult solid and hematologic cancer types—explicitly including metastatic (Stage IV) presentations—as verified in multi-center clinical cohorts.",
-      "currentRationale": "Overall 5-year cancer survival reached 70% in 2026, and targeted metastatic solid-tumor options expanded further on Dec 24, 2026 with NMPA approval of lunbotinib for RET fusion-positive NSCLC (30-month OS of 65.1% treatment-naive / 58.3% pre-treated; intracranial cORR of 75.0%-82.6%), while US/EU/UK Phase II trials continue. Because RET fusions represent ~1.4%-2.5% of NSCLC and follow-up remains under 5 years, broad >=95% 5-year disease-free remission across all 15 highest-mortality metastatic cancers remains a late-2040s milestone.",
+      "currentRationale": "Overall 5-year cancer survival reached 70% in 2026, and targeted regimens continue advancing—from NMPA's Dec 24 approval of lunbotinib for RET fusion-positive NSCLC to Sumitomo Pharma's Dec 28 decision to halt its pivotal Phase 2 enzomenib trial early for efficacy in r/r KMT2Ar acute leukemia (CR+CRh 55.4%, CR 42.9%, 12-month DoR estimate 50.4%, n=56) and prepare FDA and PMDA filings. Because enzomenib's interim metrics were largely previewed at ASH on Dec 14, KMT2Ar is a narrow acute-leukemia subset, and 5-year disease-free follow-up across all 15 highest-mortality metastatic cancers remains far off, the target edges only slightly forward within late April 2049.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -338,6 +366,20 @@
               "title": "Kelun-Biotech Announces NMPA Approval of Lunbotinib Fumarate Capsules for RET Fusion-Positive NSCLC",
               "url": "https://www.prnewswire.com/news-releases/kelun-biotech-announces-nmpa-approval-of-lunbotinib-fumarate-capsules-for-the-treatment-of-ret-fusion-positive-nsclc-302974744.html",
               "date": "2026-12-24"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-28T17:08:00Z",
+          "predictedTimestamp": "2049-04-18T02:00:00Z",
+          "progressPercent": 54.7552,
+          "deltaMinutes": -120,
+          "summary": "Sumitomo Pharma announced that its registrational Phase 2 monotherapy trial of enzomenib (DSP-5336) in relapsed/refractory KMT2A-rearranged acute leukemia met its primary endpoint and pre-specified early efficacy-stopping criterion (CR+CRh 55.4%, 95% CI 41.5%-68.7%; zero treatment-related deaths), triggering preparations for US FDA and Japan PMDA filings.",
+          "sources": [
+            {
+              "title": "Sumitomo Pharma: Enzomenib Meets Primary Endpoint in Phase 2 Monotherapy Study in KMT2A-Rearranged Acute Leukemia",
+              "url": "https://www.sumitomo-pharma.com/news/20261228-1.html",
+              "date": "2026-12-28"
             }
           ]
         }
