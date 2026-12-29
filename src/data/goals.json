@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "baselineTimestamp": "2000-01-01T00:00:00Z",
-  "lastUpdated": "2026-12-28T17:08:00Z",
-  "dailyUpdateCount": 4,
+  "lastUpdated": "2026-12-29T17:02:00Z",
+  "dailyUpdateCount": 5,
   "goals": [
     {
       "id": "fault-tolerant-quantum-computer",
@@ -61,10 +61,10 @@
       "domain": "Robotics",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2037-04-12T15:00:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2037-04-12T08:00:00Z",
+      "lastDeltaMinutes": -420,
       "resolutionCriterion": "At least one commercially sold bipedal humanoid robot priced at or below the inflation-adjusted average new passenger car ($50,000 USD in 2026 dollars) autonomously completes at least 90% of a standardized multi-domain benchmark of unstructured household chores and light industrial manipulation tasks in novel environments with zero human teleoperation.",
-      "currentRationale": "Hardware unit prices dropped dramatically by late 2026—with Unitree G1 listed at $13,500, 1X NEO targeting $20,000, Tesla initiating Optimus pilot production at Fremont in October 2026, and Figure 03 deploying in factory settings. However, reliable zero-teleoperation dexterity, long-horizon failure recovery, and safe household generalization across >=90% of unstructured tasks remain a decade-scale embodied AI and tactile-hardware challenge.",
+      "currentRationale": "Hardware unit prices dropped dramatically by late 2026 (Unitree G1 $13,500, 1X NEO $20,000 target, Tesla Optimus pilot production, Figure 03 factory trials), and embodied-AI software funding accelerated on Dec 29, 2026 as Ant Group-backed Robbyant closed an RMB 6 billion (~$840M-$896M) Series A for its LingBot foundation models alongside Unitree's open-source Dex5-S RL/world-model hand-control release and Tencent's Hypa coding-agent manipulation framework. Still, reliable zero-teleoperation dexterity, long-horizon failure recovery, and safe household generalization across >=90% of unstructured tasks remain a decade-scale challenge anchored to April 2037.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -77,6 +77,20 @@
               "title": "Humanoid Robot Price 2026: Every Listed Price",
               "url": "https://themimic.io/articles/humanoid-robot-price-2026",
               "date": "2026-11-17"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-29T17:02:00Z",
+          "predictedTimestamp": "2037-04-12T08:00:00Z",
+          "progressPercent": 72.4109,
+          "deltaMinutes": -420,
+          "summary": "Ant Group-backed embodied AI startup Robbyant closed an RMB 6 billion (~$840M-$896M) Series A on Dec 29 from 20+ strategic and financial investors to scale its cross-embodiment LingBot robot foundation models (including bipedal humanoids) and commercial deployments.",
+          "sources": [
+            {
+              "title": "TechNode: Ant Group's Robotics Startup Robbyant Raises Nearly $900 Million in Series A Funding",
+              "url": "https://technode.com/2026/12/29/ant-groups-robotics-startup-robbyant-raises-nearly-900-million-in-series-a-funding/",
+              "date": "2026-12-29"
             }
           ]
         }
@@ -285,10 +299,10 @@
       "domain": "Space",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2048-11-20T14:00:00Z",
-      "lastDeltaMinutes": -120,
+      "predictedTimestamp": "2048-11-20T13:00:00Z",
+      "lastDeltaMinutes": -60,
       "resolutionCriterion": "A continuously inhabited lunar surface settlement sustains at least 100 simultaneous human residents for at least 365 consecutive Earth days while producing at least 80% by mass of its operational water, breathable oxygen, and newly added radiation-shielding or structural habitat materials locally via lunar in-situ resource utilization (ISRU).",
-      "currentRationale": "Following Artemis II's circumlunar flight and May 2026 lunar terrain vehicle awards, NASA rolled the Artemis III SLS short stack to Launch Pad 39B on Dec 28, 2026 to prepare for a cryogenic tanking test ahead of the 2027 14-day LEO rendezvous with Blue Origin and SpaceX lander test articles. Keeping Artemis III hardware testing on schedule incrementally de-risks the path toward 2028+ crewed lunar landings, though scaling to a continuously inhabited 100-person base with >=80% ISRU still requires roughly two decades of cislunar buildout.",
+      "currentRationale": "Following Artemis II's circumlunar flight, May 2026 lunar terrain vehicle awards, and NASA's Dec 28 Artemis III SLS short-stack rollout to Pad 39B, SpaceX filed a Dec 28 FCC application (SAT-LOA-20261228-00510, publicly reported Dec 29) for Lunarlink—a proposed 605-satellite lunar-surface and cislunar relay constellation laser-linked to Starlink. Because the filing remains pending without an approved license, waivers, or deployment schedule, and scaling to a continuously inhabited 100-person settlement with >=80% ISRU still requires two decades of buildout, the target shifts only incrementally within late November 2048.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -320,6 +334,20 @@
               "title": "NASA: Artemis III SLS Short Stack Rolls to Pad for Tanking Test",
               "url": "https://www.nasa.gov/blogs/missions/2026/12/28/artemis-iii-sls-short-stack-rolls-to-pad-for-tanking-test/",
               "date": "2026-12-28"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-29T17:02:00Z",
+          "predictedTimestamp": "2048-11-20T13:00:00Z",
+          "progressPercent": 55.2162,
+          "deltaMinutes": -60,
+          "summary": "SpaceX filed FCC application SAT-LOA-20261228-00510 (dated Dec 28, surfaced publicly Dec 29) seeking authorization for Lunarlink, a 605-satellite lunar and cislunar communications constellation (288 lunar-orbit, 317 cislunar) laser-linked via Starlink to support surface ops and Starship crews.",
+          "sources": [
+            {
+              "title": "The Space Road: What is SpaceX Lunarlink? The 605-satellite Starlink for the Moon (FCC SAT-LOA-20261228-00510)",
+              "url": "https://thespaceroad.com/articles/what-is-spacex-lunarlink/",
+              "date": "2026-12-29"
             }
           ]
         }
@@ -391,10 +419,10 @@
       "domain": "Medicine",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2051-11-06T15:30:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2051-11-06T15:00:00Z",
+      "lastDeltaMinutes": -30,
       "resolutionCriterion": "Regulatory-approved, clinically available therapies halt disease progression (<=5% annual decline versus healthy age-matched controls) and produce statistically significant, durable functional reversal on validated clinical scales (CDR-SB, MDS-UPDRS, and ALSFRS-R) across all three of Alzheimer's disease, Parkinson's disease, and sporadic ALS.",
-      "currentRationale": "Approved anti-amyloid antibodies such as lecanemab modestly slow early Alzheimer's progression, and 2026 brought active Phase I/II trials targeting neuroinflammation, mitochondrial protection (e.g., NRG5051), and dopaminergic cell replacement across Parkinson's and ALS. Yet halting degeneration and actually reversing lost cognitive and motor function across all three distinct CNS pathologies—especially sporadic ALS—requires combining upstream proteinopathy clearance with safe neural circuit regeneration.",
+      "currentRationale": "Approved anti-amyloid antibodies such as lecanemab modestly slow early Alzheimer's progression, and 2026 brought active Phase I/II trials across Parkinson's and ALS alongside a Dec 28 JAMA Neurology validation (n=3,345 across 4 countries; doi:10.1001/jamaneurol.2026.4884) confirming C2N's FDA-cleared PrecivityAD2 blood test achieves 94.3% PPV and 92.0% NPV across primary and specialty care, robust to kidney disease and diabetes. While improved blood-based screening lowers diagnostic and trial-enrollment friction for Alzheimer's, it is a diagnostic rather than a curative intervention—leaving halting progression and reversing lost function across AD, Parkinson's, and sporadic ALS anchored in late 2051.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -412,6 +440,20 @@
               "title": "NRG Therapeutics Doses First Participants in Phase I Trial for ALS and Parkinson's",
               "url": "https://www.clinicaltrialsarena.com/news/nrg-doses-first-participants/",
               "date": "2026-01-09"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-29T17:02:00Z",
+          "predictedTimestamp": "2051-11-06T15:00:00Z",
+          "progressPercent": 52.0641,
+          "deltaMinutes": -30,
+          "summary": "A 3,345-patient international validation study in JAMA Neurology (doi:10.1001/jamaneurol.2026.4884) confirmed that C2N Diagnostics' FDA-cleared PrecivityAD2 blood test detects brain amyloid pathology with 94.3% PPV and 92.0% NPV across primary and specialty care—including patients with kidney disease—lowering screening friction for Alzheimer's trials and therapies.",
+          "sources": [
+            {
+              "title": "WashU Medicine / EurekAlert: FDA-cleared blood test helped improve accuracy of Alzheimer's diagnosis (JAMA Neurology, doi:10.1001/jamaneurol.2026.4884)",
+              "url": "https://www.eurekalert.org/news-releases/1157061",
+              "date": "2026-12-28"
             }
           ]
         }
