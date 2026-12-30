@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "baselineTimestamp": "2000-01-01T00:00:00Z",
-  "lastUpdated": "2026-12-29T17:02:00Z",
-  "dailyUpdateCount": 5,
+  "lastUpdated": "2026-12-30T17:14:00Z",
+  "dailyUpdateCount": 6,
   "goals": [
     {
       "id": "fault-tolerant-quantum-computer",
@@ -61,10 +61,10 @@
       "domain": "Robotics",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2037-04-12T08:00:00Z",
-      "lastDeltaMinutes": -420,
+      "predictedTimestamp": "2037-04-12T00:00:00Z",
+      "lastDeltaMinutes": -480,
       "resolutionCriterion": "At least one commercially sold bipedal humanoid robot priced at or below the inflation-adjusted average new passenger car ($50,000 USD in 2026 dollars) autonomously completes at least 90% of a standardized multi-domain benchmark of unstructured household chores and light industrial manipulation tasks in novel environments with zero human teleoperation.",
-      "currentRationale": "Hardware unit prices dropped dramatically by late 2026 (Unitree G1 $13,500, 1X NEO $20,000 target, Tesla Optimus pilot production, Figure 03 factory trials), and embodied-AI software funding accelerated on Dec 29, 2026 as Ant Group-backed Robbyant closed an RMB 6 billion (~$840M-$896M) Series A for its LingBot foundation models alongside Unitree's open-source Dex5-S RL/world-model hand-control release and Tencent's Hypa coding-agent manipulation framework. Still, reliable zero-teleoperation dexterity, long-horizon failure recovery, and safe household generalization across >=90% of unstructured tasks remain a decade-scale challenge anchored to April 2037.",
+      "currentRationale": "Hardware unit prices dropped dramatically by late 2026 (Unitree G1 $13,500, 1X NEO $20,000 Early Access, Tesla Optimus pilot production, Figure 03 factory trials), and on Dec 29, 2026 both hardware delivery and embodied-AI momentum converged as 1X began shipping its first NEO units to Bay Area Friends & Family with remote 'Expert Mode' teleoperation removed in favor of an onboard 4 Hz World Model (plus a 165,000 sq ft San Carlos manufacturing site), complementing Robbyant's Dec 29 RMB 6B (~$840M-$896M) Series A for LingBot models. Because 1X's rollout remains a closely supported beta of undisclosed size with no independent chore benchmarks and unannounced general-consumer timing, achieving >=90% zero-teleoperation reliability across unstructured chores remains anchored to April 2037.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -90,6 +90,20 @@
             {
               "title": "TechNode: Ant Group's Robotics Startup Robbyant Raises Nearly $900 Million in Series A Funding",
               "url": "https://technode.com/2026/12/29/ant-groups-robotics-startup-robbyant-raises-nearly-900-million-in-series-a-funding/",
+              "date": "2026-12-29"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-30T17:14:00Z",
+          "predictedTimestamp": "2037-04-12T00:00:00Z",
+          "progressPercent": 72.4201,
+          "deltaMinutes": -480,
+          "summary": "1X began shipping its first $20,000 NEO home humanoids to Friends & Family pre-order holders in the Bay Area on Dec 29, removing remote 'Expert Mode' teleoperation so NEO runs its distilled World Model and navigation stack entirely onboard an NVIDIA Thor computer at 4 Hz alongside a newly live 165,000 sq ft San Carlos HQ/factory.",
+          "sources": [
+            {
+              "title": "1X Technologies: 2026 Update (NEO Deliveries Begin & Onboard World Model)",
+              "url": "https://www.1x.tech/discover/1x-2026-update",
               "date": "2026-12-29"
             }
           ]
@@ -519,10 +533,10 @@
       "domain": "Space",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2061-04-03T19:00:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2061-04-03T18:30:00Z",
+      "lastDeltaMinutes": -30,
       "resolutionCriterion": "A continuously inhabited Martian surface settlement sustains at least 100 simultaneous human residents for at least one full Martian year (687 consecutive Earth days), locally producing at least 80% of its water, breathable oxygen, and return-vehicle propellant plus at least 50% of resident caloric food intake on Mars.",
-      "currentRationale": "Super-heavy reusable vehicles and NASA's Moon-to-Mars program advanced during 2026, yet no cargo or crewed Starship has landed on Mars and no multi-ton Martian Sabatier propellant plant or bioregenerative food system has operated off-Earth. Because Earth-Mars launch windows open only every 26 months and establishing a self-sustaining 100-person industrial base requires many sequential infrastructure waves, 2061 represents a grounded central estimate.",
+      "currentRationale": "Super-heavy reusable vehicles and NASA's Moon-to-Mars architecture advanced in 2026, with NASA's Dec 29 SkyFall announcement highlighting in-house fabrication of a 2.65-meter C-PICA/MERINO Mars aeroshell (saving ~4 weeks and ~$1M) to deliver three subsurface-ice-scouting helicopters in 2030. Still, no cargo or crewed Starship has landed on Mars and no multi-ton Sabatier propellant plant or bioregenerative food system has operated off-Earth, leaving a 100-person, 687-day ISRU settlement constrained by 26-month synodic windows anchored to April 2061.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -535,6 +549,20 @@
               "title": "NASA Moon to Mars Architecture Overview (Nov 2026)",
               "url": "https://www.nasa.gov/humans-in-space/artemis/",
               "date": "2026-11-19"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-30T17:14:00Z",
+          "predictedTimestamp": "2061-04-03T18:30:00Z",
+          "progressPercent": 44.0727,
+          "deltaMinutes": -30,
+          "summary": "NASA announced on Dec 29 that Ames Research Center is manufacturing and fully integrating in-house the 2.65-meter aeroshell heat shield (>5x its largest prior shield) for the JPL/AeroVironment SkyFall mission (targeting 2030 Mars arrival), which will mid-air deploy three Mars helicopters to scout subsurface water ice using new C-PICA and MERINO thermal-protection materials.",
+          "sources": [
+            {
+              "title": "NASA Science: NASA Builds SkyFall Mission's Heat Shield",
+              "url": "https://science.nasa.gov/blogs/mars/2026/12/29/nasa-builds-skyfall-missions-heat-shield/",
+              "date": "2026-12-29"
             }
           ]
         }
