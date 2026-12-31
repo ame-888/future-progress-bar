@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "baselineTimestamp": "2000-01-01T00:00:00Z",
-  "lastUpdated": "2026-12-30T17:14:00Z",
-  "dailyUpdateCount": 6,
+  "lastUpdated": "2026-12-31T17:07:00Z",
+  "dailyUpdateCount": 7,
   "goals": [
     {
       "id": "fault-tolerant-quantum-computer",
@@ -217,10 +217,10 @@
       "domain": "Energy",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2041-08-15T11:30:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2041-08-15T10:30:00Z",
+      "lastDeltaMinutes": -60,
       "resolutionCriterion": "At least one commercial fusion power station operates continuously (>=70% capacity factor over a verified 90-day period), exporting at least 100 MW of net electrical power (after all heating, magnetic, cryogenic, and plant loads) to a public grid at an unsubsidized levelized cost of electricity (LCOE) within +/-15% of regional dispatchable baseload power.",
-      "currentRationale": "High-temperature superconducting magnets propelled private fusion forward in 2026: Commonwealth Fusion Systems progressed deep into SPARC assembly ahead of targeted 2027 Q>1 plasma milestones and published five peer-reviewed papers validating physics for its planned 400 MW ARC plant. Even if first-of-a-kind grid demonstrations arrive in the early-to-mid 2030s, solving tritium self-sufficiency, neutron-resilient first walls, high capacity factor, and unsubsidized baseload cost parity points to early 2040s completion.",
+      "currentRationale": "High-temperature superconducting magnets propelled private fusion forward in 2026 via SPARC assembly ahead of 2027 Q>1 targets and peer-reviewed ARC 400 MW physics studies, joined on Dec 31, 2026 by MIT's peer-reviewed Newton study showing reinforcement learning can theoretically raise HTS critical current density ~50% over defect-free films (15x vs random defects, ~60% of the depairing limit). Because that magnet-design advance remains purely computational pending experimental and high-radiation validation, solving tritium self-sufficiency, neutron-resilient first walls, capacity factor, and baseload cost parity still anchors commercial grid fusion to August 2041.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -238,6 +238,20 @@
               "title": "Commonwealth Fusion Systems: SPARC Q>1 Fusion Readiness Updates",
               "url": "https://blog.cfs.energy/category/fusion/",
               "date": "2026-11-02"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-31T17:07:00Z",
+          "predictedTimestamp": "2041-08-15T10:30:00Z",
+          "progressPercent": 64.8693,
+          "deltaMinutes": -60,
+          "summary": "MIT researchers published a peer-reviewed Newton study (Dec 31, 2026) using reinforcement learning and Ginzburg-Landau simulations to optimize microstructural defects in high-temperature superconducting thin films, boosting max simulated critical current density 15x over random defects and up to ~60% of the theoretical depairing limit. Because the approach awaits experimental validation under fusion-grade radiation, it warrants a modest incremental shift.",
+          "sources": [
+            {
+              "title": "MIT News: AI-powered approach could unlock more powerful magnets for fusion energy (Newton, Dec 31, 2026)",
+              "url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+              "date": "2026-12-31"
             }
           ]
         }
@@ -373,10 +387,10 @@
       "domain": "Medicine",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2049-04-18T02:00:00Z",
-      "lastDeltaMinutes": -120,
+      "predictedTimestamp": "2049-04-18T01:30:00Z",
+      "lastDeltaMinutes": -30,
       "resolutionCriterion": "Regulatory-approved, clinically available therapeutic regimens achieve at least 95% 5-year disease-free remission across all 15 highest-mortality adult solid and hematologic cancer types—explicitly including metastatic (Stage IV) presentations—as verified in multi-center clinical cohorts.",
-      "currentRationale": "Overall 5-year cancer survival reached 70% in 2026, and targeted regimens continue advancing—from NMPA's Dec 24 approval of lunbotinib for RET fusion-positive NSCLC to Sumitomo Pharma's Dec 28 decision to halt its pivotal Phase 2 enzomenib trial early for efficacy in r/r KMT2Ar acute leukemia (CR+CRh 55.4%, CR 42.9%, 12-month DoR estimate 50.4%, n=56) and prepare FDA and PMDA filings. Because enzomenib's interim metrics were largely previewed at ASH on Dec 14, KMT2Ar is a narrow acute-leukemia subset, and 5-year disease-free follow-up across all 15 highest-mortality metastatic cancers remains far off, the target edges only slightly forward within late April 2049.",
+      "currentRationale": "Overall 5-year cancer survival reached 70% in 2026, and targeted oncology pipelines continued advancing in late December—from NMPA's approval of lunbotinib for RET+ NSCLC and Sumitomo's Phase 2 early efficacy stop for enzomenib in KMT2Ar acute leukemia to Enliven Therapeutics dosing the first patient in its global ENABLE-2 pivotal Phase 3 trial of relcobatinib (ELVN-001) vs 2G TKIs in previously treated CML (Dec 30, 2026; readout H1 2029). Because ENABLE-2 is just initiating enrollment in a chronic-phase hematologic subset, achieving >=95% 5-year disease-free remission across all 15 highest-mortality metastatic cancers remains anchored to April 2049.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -422,6 +436,20 @@
               "title": "Sumitomo Pharma: Enzomenib Meets Primary Endpoint in Phase 2 Monotherapy Study in KMT2A-Rearranged Acute Leukemia",
               "url": "https://www.sumitomo-pharma.com/news/20261228-1.html",
               "date": "2026-12-28"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-31T17:07:00Z",
+          "predictedTimestamp": "2049-04-18T01:30:00Z",
+          "progressPercent": 54.7719,
+          "deltaMinutes": -30,
+          "summary": "Enliven Therapeutics dosed the first patient on Dec 30, 2026 in ENABLE-2, a global randomized pivotal Phase 3 trial (~450 adults) testing selective BCR::ABL1 inhibitor relcobatinib (ELVN-001) against investigator-selected second-generation TKIs in previously treated chronic-phase CML. Because this marks trial initiation with Week 24 MMR topline not expected until H1 2029—and targets a hematologic subset rather than metastatic solid tumors—it warrants only a minimal incremental nudge.",
+          "sources": [
+            {
+              "title": "PR Newswire: Enliven Therapeutics Announces First Patient Dosed in ENABLE-2 Pivotal Phase 3 CML Trial",
+              "url": "https://www.prnewswire.com/news-releases/enliven-therapeutics-announces-first-patient-dosed-in-the-enable-2-pivotal-phase-3-trial-of-relcobatinib-elvn-001-in-patients-with-previously-treated-chronic-myeloid-leukemia-302976651.html",
+              "date": "2026-12-30"
             }
           ]
         }
@@ -601,10 +629,10 @@
       "domain": "Materials",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2066-01-24T17:00:00Z",
-      "lastDeltaMinutes": 0,
+      "predictedTimestamp": "2066-01-24T16:00:00Z",
+      "lastDeltaMinutes": -60,
       "resolutionCriterion": "An independently replicated material (verified by at least three unrelated laboratories) exhibits zero electrical resistance (four-probe transport), full diamagnetic Meissner expulsion (SQUID magnetometry), and a specific-heat transition at >=20 C (293.15 K) and ambient pressure (1 atm), and is commercially available in multi-meter manufacturable wire or coated-conductor tape carrying >=10^4 A/cm^2.",
-      "currentRationale": "In mid-2026, condensed-matter teams broke the 30-year 133 K ambient-pressure superconductivity ceiling (with ~151 K onset reported at ordinary pressure), while AI-guided materials discovery accelerated candidate screening. Even so, bridging the remaining ~140 K to >=293 K at 1 atm—and then overcoming brittleness, chemical instability, and flux-pinning limits to draw practical commercial wire or tape—remains one of physics' toughest open problems.",
+      "currentRationale": "Mid-2026 ambient-pressure work broke the 133 K cuprate ceiling (~151 K onset at ordinary pressure), and on Dec 30, 2026 UIC and Argonne formally published peer-reviewed PNAS evidence (doi:10.1073/pnas.2635593124; preprint Aug 2026) of Meissner-effect onsets reaching 190 K in Bi-2223 at 60 GPa, suggesting Fermi-surface restructuring could access higher-Tc regimes. Still, because 190 K requires 60 GPa compression and lacks four-probe transport, specific-heat, and independent replication, bridging the remaining gap to >=293 K at 1 atm in manufacturable wire or tape remains anchored to early 2066.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -622,6 +650,20 @@
               "title": "PNAS: The Path to Room-Temperature Superconductivity",
               "url": "https://www.pnas.org/doi/10.1073/pnas.2520324123",
               "date": "2026-03-16"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2026-12-31T17:07:00Z",
+          "predictedTimestamp": "2066-01-24T16:00:00Z",
+          "progressPercent": 40.868,
+          "deltaMinutes": -60,
+          "summary": "UIC and Argonne researchers formally published peer-reviewed PNAS results (doi:10.1073/pnas.2635593124) confirming three Meissner-effect probes showing Tc reaching 190 K at 60 GPa in quasihydrostatic Bi-2223—a cuprate record pointing to a second high-doping superconducting regime. Because the experiment requires extreme pressure (60 GPa vs 1 atm), lacks transport/specific-heat confirmation, and builds on an August 2026 preprint, the ambient-pressure target shifts only incrementally.",
+          "sources": [
+            {
+              "title": "PNAS: Evidence for superconductivity at 190 K in a pressure-overdoped cuprate (doi:10.1073/pnas.2635593124)",
+              "url": "https://www.pnas.org/doi/10.1073/pnas.2635593124",
+              "date": "2026-12-30"
             }
           ]
         }
