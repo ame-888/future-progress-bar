@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0.0",
   "baselineTimestamp": "2000-01-01T00:00:00Z",
-  "lastUpdated": "2026-12-31T17:07:00Z",
-  "dailyUpdateCount": 7,
+  "lastUpdated": "2027-01-01T17:10:00Z",
+  "dailyUpdateCount": 8,
   "goals": [
     {
       "id": "fault-tolerant-quantum-computer",
@@ -10,10 +10,10 @@
       "domain": "Computing",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2036-09-18T02:30:00Z",
-      "lastDeltaMinutes": -720,
+      "predictedTimestamp": "2036-09-18T02:00:00Z",
+      "lastDeltaMinutes": -30,
       "resolutionCriterion": "A commercially accessible (cloud or on-premise) universal gate-model quantum computer operates at least 1,000 error-corrected logical qubits with logical two-qubit gate error rates at or below 1e-6, demonstrated executing arbitrary deep non-Clifford quantum circuits (at least 10^8 logical gate operations) without algorithmic post-selection.",
-      "currentRationale": "Quantum computing progress now pairs late-2026 logical-qubit distance scaling (Quantinuum 10x record, Infleqtion 30 logical qubits, IBM roadmap) with QuTech's Dec 24, 2026 Science milestone demonstrating cavity-free on-chip broadband waveguides (8,336 fabricated at 99% yield) for linking quantum compute modules, alongside Stony Brook's arXiv:2612.41425 learned compiler reducing coherent errors 1.7x-3.0x on IBM Heron r2 chips. Because the interconnect demo remains a two-node ~73%-fidelity link, reaching >=1,000 commercially accessible logical qubits at <=1e-6 error rates remains anchored to late 2036.",
+      "currentRationale": "Quantum computing progress pairs late-2026 logical-qubit distance scaling (Quantinuum 10x record, Infleqtion 30 logical qubits, IBM roadmap) and QuTech's Dec 24 Science demonstration of cavity-free broadband waveguides (8,336 fabricated at 99% yield) with year-end error-characterization advances, from Stony Brook's arXiv:2612.41425 learned compiler to SJTU/UnitaryLab's arXiv:2612.50595v1 syndrome-based estimator for sub-1e-9 logical error rates (cutting required shots by orders of magnitude in d=15 simulation). Because the waveguide interconnect remains a two-node ~73%-fidelity link and these preprints await peer review and hardware validation, reaching >=1,000 commercially accessible logical qubits at <=1e-6 error rates remains anchored to late 2036.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -52,6 +52,20 @@
               "date": "2026-12-24"
             }
           ]
+        },
+        {
+          "recordedAt": "2027-01-01T17:10:00Z",
+          "predictedTimestamp": "2036-09-18T02:00:00Z",
+          "progressPercent": 73.547,
+          "deltaMinutes": -30,
+          "summary": "Shanghai Jiao Tong University and Shanghai UnitaryLab researchers posted arXiv:2612.50595v1 (Dec 31, 2026), introducing a syndrome-based Pauli noise learning and error-stratified dynamic-programming method that estimates ultra-low logical error rates without direct logical-failure counting—reaching 10% relative error on a simulated distance-15 surface code (p_L ≈ 2.9e-10) with 10^6 syndrome records instead of 6.71e12 direct shots (155x faster classically). Because this is a non-peer-reviewed simulation preprint addressing error-rate verification rather than new hardware scaling, it warrants a small Tier 1 nudge.",
+          "sources": [
+            {
+              "title": "arXiv:2612.50595v1 — Syndrome-based estimation of low logical error rates by error-stratified sampling with dynamic programming",
+              "url": "https://arxiv.org/abs/2612.50595",
+              "date": "2026-12-31"
+            }
+          ]
         }
       ]
     },
@@ -61,10 +75,10 @@
       "domain": "Robotics",
       "status": "in_progress",
       "achievedAt": null,
-      "predictedTimestamp": "2037-04-12T00:00:00Z",
-      "lastDeltaMinutes": -480,
+      "predictedTimestamp": "2037-04-11T22:00:00Z",
+      "lastDeltaMinutes": -120,
       "resolutionCriterion": "At least one commercially sold bipedal humanoid robot priced at or below the inflation-adjusted average new passenger car ($50,000 USD in 2026 dollars) autonomously completes at least 90% of a standardized multi-domain benchmark of unstructured household chores and light industrial manipulation tasks in novel environments with zero human teleoperation.",
-      "currentRationale": "Hardware unit prices dropped dramatically by late 2026 (Unitree G1 $13,500, 1X NEO $20,000 Early Access, Tesla Optimus pilot production, Figure 03 factory trials), and on Dec 29, 2026 both hardware delivery and embodied-AI momentum converged as 1X began shipping its first NEO units to Bay Area Friends & Family with remote 'Expert Mode' teleoperation removed in favor of an onboard 4 Hz World Model (plus a 165,000 sq ft San Carlos manufacturing site), complementing Robbyant's Dec 29 RMB 6B (~$840M-$896M) Series A for LingBot models. Because 1X's rollout remains a closely supported beta of undisclosed size with no independent chore benchmarks and unannounced general-consumer timing, achieving >=90% zero-teleoperation reliability across unstructured chores remains anchored to April 2037.",
+      "currentRationale": "Hardware unit prices dropped dramatically by late 2026 (Unitree G1 $13,500, 1X NEO $20,000 Early Access, Figure 03 factory trials), and late-December momentum paired 1X's Dec 29 Bay Area Friends & Family NEO shipments (onboard 4 Hz World Model, remote 'Expert Mode' removed) and Robbyant's RMB 6B Series A with Tesla's Dec 31 Optimus Gen 3 public debut showing dynamic outdoor balance, failure recovery, and cooperative manipulation claimed to run fully onboard without teleoperation. Because 1X remains a small beta with no independent chore benchmarks and Tesla's Optimus Gen 3 remains an unverified pre-sale demo lacking specs, pricing, or failure-rate data, achieving >=90% zero-teleoperation reliability across unstructured chores remains anchored to April 2037.",
       "history": [
         {
           "recordedAt": "2026-12-23T19:00:00Z",
@@ -105,6 +119,20 @@
               "title": "1X Technologies: 2026 Update (NEO Deliveries Begin & Onboard World Model)",
               "url": "https://www.1x.tech/discover/1x-2026-update",
               "date": "2026-12-29"
+            }
+          ]
+        },
+        {
+          "recordedAt": "2027-01-01T17:10:00Z",
+          "predictedTimestamp": "2037-04-11T22:00:00Z",
+          "progressPercent": 72.4352,
+          "deltaMinutes": -120,
+          "summary": "Tesla publicly unveiled Optimus Gen 3 on Dec 31, 2026 (unpriced in the prior run, with engineering follow-ups on Dec 31–Jan 1), showing two units playing an uncut 3-minute outdoor soccer match, carrying a three-seat sofa cooperatively, sorting varied groceries, recovering from a missed grasp, and unscrewing a nut using onboard vision and touch with zero teleoperation claimed. Because the footage is an unverified company demo lacking specs, pricing, reliability rates, or a sale date ('not currently available for sale'), it warrants a conservative Tier 1 shift.",
+          "sources": [
+            {
+              "title": "Humanoids Daily: Tesla Reveals Optimus Gen 3 With Robots Playing Soccer and Carrying a Sofa",
+              "url": "https://www.humanoidsdaily.com/news/tesla-reveals-optimus-gen-3-video-soccer",
+              "date": "2026-12-31"
             }
           ]
         }
