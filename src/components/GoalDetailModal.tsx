@@ -16,30 +16,67 @@ interface GoalDetailModalProps {
   goal: Goal;
   nowMs: number;
   isChanged: boolean;
+  isHorizonGoal: boolean;
+  rank: number;
+  totalCount: number;
+  onSelectPrev?: () => void;
+  onSelectNext?: () => void;
   onClose: () => void;
 }
 
-export function GoalDetailModal({ goal, nowMs, isChanged, onClose }: GoalDetailModalProps) {
+export function GoalDetailModal({
+  goal,
+  nowMs,
+  isChanged,
+  isHorizonGoal,
+  rank,
+  totalCount,
+  onSelectPrev,
+  onSelectNext,
+  onClose,
+}: GoalDetailModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const modalBodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     closeButtonRef.current?.focus();
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", handleKeyDown);
 
     return () => {
       document.body.style.overflow = previousOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+        return;
+      }
+      const target = event.target as HTMLElement | null;
+      if (target && (target.getAttribute("role") === "tab" || target.tagName === "A")) {
+        return;
+      }
+      if (event.key === "ArrowLeft" && onSelectPrev) {
+        event.preventDefault();
+        onSelectPrev();
+      } else if (event.key === "ArrowRight" && onSelectNext) {
+        event.preventDefault();
+        onSelectNext();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [onClose]);
+  }, [onClose, onSelectPrev, onSelectNext]);
+
+  useEffect(() => {
+    modalBodyRef.current?.scrollTo({ top: 0 });
+  }, [goal.id]);
 
   const progress01 = calculateGoalProgress(goal, nowMs);
   const percent = formatPercentParts(progress01, 6);
@@ -48,6 +85,8 @@ export function GoalDetailModal({ goal, nowMs, isChanged, onClose }: GoalDetailM
   const latestEntry = goal.history[goal.history.length - 1];
   const isAchieved = goal.status === "achieved" || goal.achievedAt !== null;
   const showChangedAccent = !isAchieved && isChanged;
+  const targetIso = isAchieved && goal.achievedAt ? goal.achievedAt : goal.predictedTimestamp;
+  const rankLabel = String(rank).padStart(2, "0");
 
   // Pair each history entry with its chronological predecessor so exact before -> after diffs are visible
   const reverseHistoryWithPrev = [...goal.history]
@@ -77,6 +116,10 @@ export function GoalDetailModal({ goal, nowMs, isChanged, onClose }: GoalDetailM
         <div className="modal-header">
           <div className="modal-title-group">
             <div className="modal-eyebrow">
+              <span>
+                #{rankLabel} / {totalCount}
+              </span>
+              <span className="eyebrow-dot" aria-hidden="true">·</span>
               <span>{goal.domain}</span>
               <span className="eyebrow-dot" aria-hidden="true">·</span>
               <span
@@ -91,35 +134,81 @@ export function GoalDetailModal({ goal, nowMs, isChanged, onClose }: GoalDetailM
                 {isAchieved
                   ? "Achieved & Locked"
                   : showChangedAccent
-                    ? "Changed in Latest Update"
-                    : "Unchanged in Latest Update"}
+                    ? "Changed in Latest Audit"
+                    : "Unchanged in Latest Audit"}
               </span>
+              {isHorizonGoal ? (
+                <>
+                  <span className="eyebrow-dot" aria-hidden="true">·</span>
+                  <span className="status-horizon">Sets 100% End Date</span>
+                </>
+              ) : null}
             </div>
             <h2 id="goal-modal-title" className="modal-title">
               {goal.title}
             </h2>
           </div>
 
-          <button
-            ref={closeButtonRef}
-            type="button"
-            className="modal-close"
-            onClick={onClose}
-            aria-label="Close goal details"
-            id="goal-modal-close"
-          >
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-              <path
-                d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
+          <div className="modal-header-actions">
+            <button
+              type="button"
+              id="goal-modal-prev"
+              className="modal-nav-btn"
+              onClick={onSelectPrev}
+              disabled={!onSelectPrev}
+              aria-label="Previous milestone"
+              title="Previous milestone (←)"
+            >
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path
+                  d="M9.25 3.5L5.25 7.5L9.25 11.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              id="goal-modal-next"
+              className="modal-nav-btn"
+              onClick={onSelectNext}
+              disabled={!onSelectNext}
+              aria-label="Next milestone"
+              title="Next milestone (→)"
+            >
+              <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                <path
+                  d="M5.75 3.5L9.75 7.5L5.75 11.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              className="modal-close"
+              onClick={onClose}
+              aria-label="Close goal details"
+              id="goal-modal-close"
+            >
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path
+                  d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <div className="modal-body">
+        <div className="modal-body" ref={modalBodyRef}>
           {/* Live Progress Readout */}
           <div className="modal-progress-section">
             <div className="modal-progress-top">
@@ -137,6 +226,9 @@ export function GoalDetailModal({ goal, nowMs, isChanged, onClose }: GoalDetailM
               aria-valuemax={100}
               aria-valuenow={Number((progress01 * 100).toFixed(2))}
             >
+              <span className="row-tick" style={{ left: "25%" }} aria-hidden="true" />
+              <span className="row-tick" style={{ left: "50%" }} aria-hidden="true" />
+              <span className="row-tick" style={{ left: "75%" }} aria-hidden="true" />
               <div
                 className={`progress-fill ${isAchieved ? "is-achieved" : showChangedAccent ? "is-changed" : ""}`}
                 style={{ width: `${progress01 * 100}%` }}
@@ -147,18 +239,20 @@ export function GoalDetailModal({ goal, nowMs, isChanged, onClose }: GoalDetailM
           {/* 3-Column Forecast Telemetry Strip */}
           <dl className="telemetry-strip">
             <div className="telemetry-item">
-              <dt>{isAchieved ? "Achieved Timestamp (UTC)" : "Predicted Target (UTC)"}</dt>
-              <dd className="mono">
-                {formatTargetTimestampUtc(isAchieved && goal.achievedAt ? goal.achievedAt : goal.predictedTimestamp)}
-              </dd>
+              <dt>{isAchieved ? "100% Achieved Date" : "100% Target Date"}</dt>
+              <dd className="telemetry-primary">{formatTargetDateShort(targetIso)}</dd>
+              <dd className="telemetry-sub mono">{formatTargetTimestampUtc(targetIso)}</dd>
             </div>
             <div className="telemetry-item">
-              <dt>Recent Shift</dt>
-              <dd className={`mono delta-text-${delta.direction}`}>{delta.label}</dd>
+              <dt>Latest Shift</dt>
+              <dd className={`mono telemetry-val delta-text-${delta.direction}`}>{delta.label}</dd>
             </div>
             <div className="telemetry-item">
               <dt>Last Shifted</dt>
-              <dd className="mono">{formatTargetDateShort(latestEntry.recordedAt)}</dd>
+              <dd className="mono telemetry-val">{formatTargetDateShort(latestEntry.recordedAt)}</dd>
+              <dd className="telemetry-sub mono">
+                {goal.history.length} {goal.history.length === 1 ? "snapshot" : "snapshots"}
+              </dd>
             </div>
           </dl>
 
@@ -179,6 +273,7 @@ export function GoalDetailModal({ goal, nowMs, isChanged, onClose }: GoalDetailM
           {/* Trajectory / History Chart */}
           <section className="detail-section">
             <GoalHistoryChart
+              key={goal.id}
               goal={goal}
               liveProgress01={progress01}
               nowMs={nowMs}
@@ -232,12 +327,13 @@ export function GoalDetailModal({ goal, nowMs, isChanged, onClose }: GoalDetailM
                               rel="noopener noreferrer"
                               className="source-link"
                             >
-                              <span>{src.title}</span>
+                              <span className="source-title">{src.title}</span>
                               {src.date ? <span className="source-date mono">{src.date}</span> : null}
+                              <span className="source-ext" aria-hidden="true">↗</span>
                             </a>
                           ) : (
                             <span key={`${src.title}-${sIdx}`} className="source-link is-plain">
-                              {src.title}
+                              <span className="source-title">{src.title}</span>
                             </span>
                           )
                         )}

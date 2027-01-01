@@ -4,6 +4,7 @@ import type {
   Goal,
   GoalDomain,
   GoalsDataset,
+  OverallCompletionTarget,
   ValidationResult,
 } from "./types.ts";
 
@@ -98,6 +99,96 @@ export function calculateOverallProgress(
   return clamp(total / goals.length, 0, 1);
 }
 
+/**
+ * Returns the exact timestamp and governing milestone at which the overall
+ * Future Progress Bar reaches 100%:
+ * - While any milestone remains in progress, 100% is reached at the latest
+ *   predictedTimestamp among in-progress milestones.
+ * - Once every milestone is achieved, 100% was reached at the latest achievedAt timestamp.
+ */
+export function getOverallCompletionTarget<
+  T extends Pick<Goal, "id" | "title" | "status" | "achievedAt" | "predictedTimestamp">,
+>(goals: ReadonlyArray<T>): OverallCompletionTarget<T> | null {
+  if (goals.length === 0) return null;
+
+  const unachieved = goals.filter((goal) => goal.status !== "achieved" && goal.achievedAt === null);
+
+  if (unachieved.length > 0) {
+    let latest = unachieved[0];
+    let latestMs = Date.parse(latest.predictedTimestamp);
+
+    for (let i = 1; i < unachieved.length; i++) {
+      const candidate = unachieved[i];
+      const candidateMs = Date.parse(candidate.predictedTimestamp);
+      if (
+        candidateMs > latestMs ||
+        (candidateMs === latestMs && candidate.id.localeCompare(latest.id) > 0)
+      ) {
+        latest = candidate;
+        latestMs = candidateMs;
+      }
+    }
+
+    return {
+      timestamp: latest.predictedTimestamp,
+      goal: latest,
+      isAchieved: false,
+    };
+  }
+
+  let latestAchieved = goals[0];
+  let latestAchievedTs = latestAchieved.achievedAt ?? latestAchieved.predictedTimestamp;
+  let latestAchievedMs = Date.parse(latestAchievedTs);
+
+  for (let i = 1; i < goals.length; i++) {
+    const candidate = goals[i];
+    const candidateTs = candidate.achievedAt ?? candidate.predictedTimestamp;
+    const candidateMs = Date.parse(candidateTs);
+    if (
+      candidateMs > latestAchievedMs ||
+      (candidateMs === latestAchievedMs && candidate.id.localeCompare(latestAchieved.id) > 0)
+    ) {
+      latestAchieved = candidate;
+      latestAchievedTs = candidateTs;
+      latestAchievedMs = candidateMs;
+    }
+  }
+
+  return {
+    timestamp: latestAchievedTs,
+    goal: latestAchieved,
+    isAchieved: true,
+  };
+}
+
+/**
+ * Returns the nearest in-progress milestone (earliest predictedTimestamp),
+ * or null if all milestones are already achieved.
+ */
+export function getNextUpcomingGoal<
+  T extends Pick<Goal, "id" | "title" | "status" | "achievedAt" | "predictedTimestamp">,
+>(goals: ReadonlyArray<T>): T | null {
+  const unachieved = goals.filter((goal) => goal.status !== "achieved" && goal.achievedAt === null);
+  if (unachieved.length === 0) return null;
+
+  let earliest = unachieved[0];
+  let earliestMs = Date.parse(earliest.predictedTimestamp);
+
+  for (let i = 1; i < unachieved.length; i++) {
+    const candidate = unachieved[i];
+    const candidateMs = Date.parse(candidate.predictedTimestamp);
+    if (
+      candidateMs < earliestMs ||
+      (candidateMs === earliestMs && candidate.id.localeCompare(earliest.id) < 0)
+    ) {
+      earliest = candidate;
+      earliestMs = candidateMs;
+    }
+  }
+
+  return earliest;
+}
+
 export const LATEST_UPDATE_WINDOW_MS = 12 * 60 * 60 * 1000;
 
 /**
@@ -183,6 +274,28 @@ export function formatUtcClock(epochMs: number): string {
   const minute = String(date.getUTCMinutes()).padStart(2, "0");
   const second = String(date.getUTCSeconds()).padStart(2, "0");
   return `${year}-${month}-${day} ${hour}:${minute}:${second} UTC`;
+}
+
+/**
+ * Formats a UTC timestamp tick for the Forecast History Y-axis based on total visible span,
+ * so hour-scale shifts render human-readable UTC times while multi-year spans render month/year.
+ */
+export function formatChartDateTick(epochMs: number, spanMs: number): string {
+  const date = new Date(epochMs);
+  if (Number.isNaN(date.getTime())) return "";
+  const month = SHORT_MONTHS[date.getUTCMonth()];
+  const day = date.getUTCDate();
+  const year = date.getUTCFullYear();
+
+  if (spanMs < 48 * 3_600_000) {
+    const hour = String(date.getUTCHours()).padStart(2, "0");
+    const minute = String(date.getUTCMinutes()).padStart(2, "0");
+    return `${month} ${day} ${hour}:${minute}`;
+  }
+  if (spanMs < 180 * 86_400_000) {
+    return `${month} ${day}, ${year}`;
+  }
+  return `${month} ${year}`;
 }
 
 export function formatRemainingDuration(

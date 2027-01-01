@@ -67,3 +67,11 @@ export interface FormattedDelta {
   shortLabel: string;
   direction: "closer" | "delayed" | "neutral";
 }
+
+export interface OverallCompletionTarget<
+  T extends Pick<Goal, "id" | "title" | "status" | "achievedAt" | "predictedTimestamp"> = Goal,
+> {
+  timestamp: string;
+  goal: T;
+  isAchieved: boolean;
+}

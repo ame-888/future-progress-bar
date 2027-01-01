@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  BASELINE_MS,
+  formatChartDateTick,
   formatDeltaMinutes,
   formatTargetDateShort,
   formatTargetTimestampUtc,
@@ -50,15 +50,15 @@ export function GoalHistoryChart({
   if (entries.length < 2) {
     const entry = entries[0];
     const progressPct = Math.max(0, Math.min(100, liveProgress01 * 100));
-    const svgWidth = 600;
-    const svgHeight = 128;
+    const svgWidth = 620;
+    const svgHeight = 132;
     const padLeft = 24;
     const padRight = 24;
-    const trackY = 58;
+    const trackY = 60;
     const trackWidth = svgWidth - padLeft - padRight;
     const currentX = padLeft + (progressPct / 100) * trackWidth;
-    const targetYear = new Date(Date.parse(goal.predictedTimestamp)).getUTCFullYear();
     const nowYear = new Date(nowMs).getUTCFullYear();
+    const targetShort = formatTargetDateShort(goal.predictedTimestamp);
 
     return (
       <div className="chart-block">
@@ -72,7 +72,7 @@ export function GoalHistoryChart({
             viewBox={`0 0 ${svgWidth} ${svgHeight}`}
             className="trajectory-svg"
             role="img"
-            aria-label={`Timeline from 2000 to ${formatTargetDateShort(goal.predictedTimestamp)}, currently at ${progressPct.toFixed(2)}%`}
+            aria-label={`Timeline from Jan 1, 2000 to ${targetShort}, currently at ${progressPct.toFixed(2)}%`}
           >
             <defs>
               <linearGradient id={`traj-fill-${goal.id}`} x1="0%" y1="0%" x2="100%" y2="0%">
@@ -95,7 +95,7 @@ export function GoalHistoryChart({
               y1={trackY}
               x2={svgWidth - padRight}
               y2={trackY}
-              stroke="rgba(148, 163, 184, 0.2)"
+              stroke="rgba(148, 163, 184, 0.22)"
               strokeWidth="2"
               strokeDasharray="4 5"
             />
@@ -114,9 +114,9 @@ export function GoalHistoryChart({
             {/* Baseline node (2000) */}
             <circle cx={padLeft} cy={trackY} r="4" fill="#0d131d" stroke="#64748b" strokeWidth="1.5" />
             <text x={padLeft} y={trackY + 26} className="svg-axis-label" textAnchor="start">
-              2000
+              Jan 1, 2000
             </text>
-            <text x={padLeft} y={trackY + 41} className="svg-axis-sub" textAnchor="start">
+            <text x={padLeft} y={trackY + 42} className="svg-axis-sub" textAnchor="start">
               0% baseline
             </text>
 
@@ -130,8 +130,8 @@ export function GoalHistoryChart({
             />
             <circle cx={currentX} cy={trackY} r="4.5" fill={palette.tip} stroke={palette.bright} strokeWidth="2" />
             <text
-              x={Math.min(Math.max(currentX, padLeft + 52), svgWidth - padRight - 52)}
-              y={trackY - 18}
+              x={Math.min(Math.max(currentX, padLeft + 58), svgWidth - padRight - 58)}
+              y={trackY - 19}
               className="svg-highlight-label"
               style={{ fill: palette.label }}
               textAnchor="middle"
@@ -146,14 +146,14 @@ export function GoalHistoryChart({
               r="4.5"
               fill="#0d131d"
               stroke={palette.bright}
-              strokeOpacity="0.55"
+              strokeOpacity="0.65"
               strokeWidth="1.5"
             />
             <text x={svgWidth - padRight} y={trackY + 26} className="svg-axis-label" textAnchor="end">
-              {targetYear}
+              {targetShort}
             </text>
-            <text x={svgWidth - padRight} y={trackY + 41} className="svg-axis-sub" textAnchor="end">
-              100% target
+            <text x={svgWidth - padRight} y={trackY + 42} className="svg-axis-sub" textAnchor="end">
+              100% end date
             </text>
           </svg>
         </div>
@@ -166,11 +166,11 @@ export function GoalHistoryChart({
   }
 
   // Multi-point interactive history SVG chart
-  const svgWidth = 600;
-  const svgHeight = 188;
-  const padLeft = 58;
-  const padRight = 18;
-  const padTop = 20;
+  const svgWidth = 620;
+  const svgHeight = 196;
+  const padLeft = 92;
+  const padRight = 22;
+  const padTop = 22;
   const padBottom = 34;
   const plotWidth = svgWidth - padLeft - padRight;
   const plotHeight = svgHeight - padTop - padBottom;
@@ -182,16 +182,35 @@ export function GoalHistoryChart({
 
   const values =
     mode === "target"
-      ? entries.map((e) => 2000 + (Date.parse(e.predictedTimestamp) - BASELINE_MS) / (365.2425 * 86_400_000))
+      ? entries.map((e) => Date.parse(e.predictedTimestamp))
       : entries.map((e) => e.progressPercent);
 
   const rawMin = Math.min(...values);
   const rawMax = Math.max(...values);
   const spread = rawMax - rawMin;
-  const yPad = spread < 0.05 ? (mode === "target" ? 0.5 : 0.25) : spread * 0.22;
-  const minY = mode === "progress" ? Math.max(0, rawMin - yPad) : rawMin - yPad;
-  const maxY = mode === "progress" ? Math.min(100, rawMax + yPad) : rawMax + yPad;
-  const ySpan = Math.max(maxY - minY, 0.001);
+
+  let minY: number;
+  let maxY: number;
+  if (mode === "target") {
+    const rawPad = spread === 0 ? 3_600_000 : Math.max(spread * 0.45, 15 * 60_000);
+    const stepMs =
+      spread < 2 * 3_600_000
+        ? 15 * 60_000
+        : spread < 12 * 3_600_000
+          ? 60 * 60_000
+          : spread < 7 * 86_400_000
+            ? 6 * 3_600_000
+            : 86_400_000;
+    const snappedMin = Math.floor((rawMin - rawPad) / stepMs) * stepMs;
+    const snappedMax = Math.ceil((rawMax + rawPad) / stepMs) * stepMs;
+    minY = snappedMin;
+    maxY = snappedMax === snappedMin ? snappedMin + stepMs * 2 : snappedMax;
+  } else {
+    const yPad = spread < 0.0005 ? 0.05 : Math.max(spread * 0.42, 0.004);
+    minY = Math.max(0, rawMin - yPad);
+    maxY = Math.min(100, rawMax + yPad);
+  }
+  const ySpan = Math.max(maxY - minY, 0.0001);
 
   const points = entries.map((entry, idx) => {
     const x = padLeft + ((times[idx] - minTime) / timeSpan) * plotWidth;
@@ -199,7 +218,9 @@ export function GoalHistoryChart({
     return { x, y, entry, value: values[idx] };
   });
 
-  const linePath = points.map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(" ");
+  const linePath = points
+    .map((p, idx) => `${idx === 0 ? "M" : "L"} ${p.x.toFixed(2)} ${p.y.toFixed(2)}`)
+    .join(" ");
   const areaPath = `${linePath} L ${points[points.length - 1].x.toFixed(2)} ${(padTop + plotHeight).toFixed(2)} L ${points[0].x.toFixed(2)} ${(padTop + plotHeight).toFixed(2)} Z`;
 
   const selectedIndex = activeIndex ?? points.length - 1;
@@ -207,6 +228,7 @@ export function GoalHistoryChart({
   const selectedDelta = formatDeltaMinutes(selected.entry.deltaMinutes);
 
   const yTicks = [minY, minY + ySpan / 2, maxY];
+  const progressDecimals = ySpan < 0.15 ? 3 : 2;
 
   return (
     <div className="chart-block">
@@ -215,6 +237,7 @@ export function GoalHistoryChart({
         <div className="chart-toggle" role="tablist" aria-label="Chart metric">
           <button
             type="button"
+            id="chart-tab-target"
             role="tab"
             aria-selected={mode === "target"}
             className={`chart-toggle-btn ${mode === "target" ? "is-active" : ""} ${isOrange ? "is-orange" : ""}`}
@@ -224,6 +247,7 @@ export function GoalHistoryChart({
           </button>
           <button
             type="button"
+            id="chart-tab-progress"
             role="tab"
             aria-selected={mode === "progress"}
             className={`chart-toggle-btn ${mode === "progress" ? "is-active" : ""} ${isOrange ? "is-orange" : ""}`}
@@ -250,11 +274,11 @@ export function GoalHistoryChart({
           viewBox={`0 0 ${svgWidth} ${svgHeight}`}
           className="history-svg"
           role="img"
-          aria-label={`Historical ${mode === "target" ? "predicted target year" : "progress percentage"} chart`}
+          aria-label={`Historical ${mode === "target" ? "predicted target date" : "progress percentage"} chart`}
         >
           <defs>
             <linearGradient id={`hist-area-${goal.id}`} x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor={palette.bright} stopOpacity="0.28" />
+              <stop offset="0%" stopColor={palette.bright} stopOpacity="0.26" />
               <stop offset="100%" stopColor={palette.bright} stopOpacity="0" />
             </linearGradient>
           </defs>
@@ -262,7 +286,10 @@ export function GoalHistoryChart({
           {/* Horizontal reference ticks */}
           {yTicks.map((tickVal, idx) => {
             const y = padTop + (1 - (tickVal - minY) / ySpan) * plotHeight;
-            const formatted = mode === "target" ? tickVal.toFixed(1) : `${tickVal.toFixed(2)}%`;
+            const formatted =
+              mode === "target"
+                ? formatChartDateTick(tickVal, ySpan)
+                : `${tickVal.toFixed(progressDecimals)}%`;
             return (
               <g key={idx}>
                 <line
@@ -270,15 +297,27 @@ export function GoalHistoryChart({
                   y1={y}
                   x2={svgWidth - padRight}
                   y2={y}
-                  stroke="rgba(255, 255, 255, 0.06)"
+                  stroke="rgba(255, 255, 255, 0.065)"
                   strokeWidth="1"
                 />
-                <text x={padLeft - 8} y={y + 3.5} className="svg-axis-sub" textAnchor="end">
+                <text x={padLeft - 10} y={y + 3.5} className="svg-axis-sub" textAnchor="end">
                   {formatted}
                 </text>
               </g>
             );
           })}
+
+          {/* Selected vertical hairline */}
+          <line
+            x1={selected.x}
+            y1={padTop}
+            x2={selected.x}
+            y2={padTop + plotHeight}
+            stroke={palette.bright}
+            strokeOpacity="0.28"
+            strokeWidth="1"
+            strokeDasharray="3 3"
+          />
 
           {/* Area fill & line */}
           <path d={areaPath} fill={`url(#hist-area-${goal.id})`} />
@@ -289,10 +328,18 @@ export function GoalHistoryChart({
             const isSelected = idx === selectedIndex;
             return (
               <g key={point.entry.recordedAt}>
+                {isSelected ? (
+                  <circle
+                    cx={point.x}
+                    cy={point.y}
+                    r="9"
+                    fill={palette.halo}
+                  />
+                ) : null}
                 <circle
                   cx={point.x}
                   cy={point.y}
-                  r={isSelected ? 5 : 3.2}
+                  r={isSelected ? 4.8 : 3.2}
                   fill={isSelected ? palette.tip : "#0a1019"}
                   stroke={palette.bright}
                   strokeWidth={isSelected ? 2 : 1.5}
@@ -300,7 +347,7 @@ export function GoalHistoryChart({
                 <circle
                   cx={point.x}
                   cy={point.y}
-                  r="14"
+                  r="15"
                   fill="transparent"
                   className="svg-hit-target"
                   tabIndex={0}

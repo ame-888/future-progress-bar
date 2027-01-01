@@ -7,10 +7,13 @@ import {
   BASELINE_TIMESTAMP,
   calculateGoalProgress,
   calculateOverallProgress,
+  formatChartDateTick,
   formatDeltaMinutes,
   formatPercentParts,
   formatTargetDateShort,
   formatTargetTimestampUtc,
+  getNextUpcomingGoal,
+  getOverallCompletionTarget,
   hasGoalChangedInLatestUpdate,
   isValidIsoMinuteUtc,
   sortGoalsByProgress,
@@ -58,6 +61,70 @@ test("calculateOverallProgress computes exact simple arithmetic average", () => 
   assert.equal(calculateOverallProgress(goals, now), (g1 + g2) / 2);
 });
 
+test("getOverallCompletionTarget returns exact 100% completion date and governing milestone", () => {
+  assert.equal(getOverallCompletionTarget([]), null);
+
+  const mixed = [
+    {
+      id: "already-done",
+      title: "Already Done",
+      status: "achieved" as const,
+      achievedAt: "2031-05-01T00:00:00Z",
+      predictedTimestamp: "2099-01-01T00:00:00Z",
+    },
+    {
+      id: "near",
+      title: "Near Milestone",
+      status: "in_progress" as const,
+      achievedAt: null,
+      predictedTimestamp: "2036-09-18T02:30:00Z",
+    },
+    {
+      id: "far",
+      title: "Far Milestone",
+      status: "in_progress" as const,
+      achievedAt: null,
+      predictedTimestamp: "2096-02-11T04:15:00Z",
+    },
+  ];
+
+  const target = getOverallCompletionTarget(mixed);
+  assert.ok(target);
+  assert.equal(target.isAchieved, false);
+  assert.equal(target.timestamp, "2096-02-11T04:15:00Z");
+  assert.equal(target.goal.id, "far");
+  assert.equal(calculateOverallProgress(mixed, Date.parse(target.timestamp)), 1);
+  assert.ok(calculateOverallProgress(mixed, Date.parse(target.timestamp) - 60_000) < 1);
+
+  const nextUpcoming = getNextUpcomingGoal(mixed);
+  assert.ok(nextUpcoming);
+  assert.equal(nextUpcoming.id, "near");
+
+  const allAchieved = [
+    {
+      id: "first-done",
+      title: "First Done",
+      status: "achieved" as const,
+      achievedAt: "2030-01-01T00:00:00Z",
+      predictedTimestamp: "2035-01-01T00:00:00Z",
+    },
+    {
+      id: "last-done",
+      title: "Last Done",
+      status: "achieved" as const,
+      achievedAt: "2045-06-15T12:00:00Z",
+      predictedTimestamp: "2050-01-01T00:00:00Z",
+    },
+  ];
+
+  const achievedTarget = getOverallCompletionTarget(allAchieved);
+  assert.ok(achievedTarget);
+  assert.equal(achievedTarget.isAchieved, true);
+  assert.equal(achievedTarget.timestamp, "2045-06-15T12:00:00Z");
+  assert.equal(achievedTarget.goal.id, "last-done");
+  assert.equal(getNextUpcomingGoal(allAchieved), null);
+});
+
 test("ISO minute validation and deterministic UTC formatters work accurately", () => {
   assert.equal(isValidIsoMinuteUtc(BASELINE_TIMESTAMP), true);
   assert.equal(isValidIsoMinuteUtc("2064-07-25T14:30:00Z"), true);
@@ -67,6 +134,18 @@ test("ISO minute validation and deterministic UTC formatters work accurately", (
 
   assert.equal(formatTargetDateShort("2064-07-25T14:30:00Z"), "Jul 25, 2064");
   assert.equal(formatTargetTimestampUtc("2064-07-25T14:30:00Z"), "2064-07-25 14:30 UTC");
+  assert.equal(
+    formatChartDateTick(Date.parse("2041-08-15T10:30:00Z"), 2 * 3_600_000),
+    "Aug 15 10:30"
+  );
+  assert.equal(
+    formatChartDateTick(Date.parse("2041-08-15T10:30:00Z"), 30 * 86_400_000),
+    "Aug 15, 2041"
+  );
+  assert.equal(
+    formatChartDateTick(Date.parse("2041-08-15T10:30:00Z"), 400 * 86_400_000),
+    "Aug 2041"
+  );
 
   const pct = formatPercentParts(0.51158942, 7);
   assert.equal(pct.major, "51.15");
